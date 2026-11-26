@@ -16,7 +16,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.24.1"
+  version: "1.25.0"
 ---
 
 # /mala-pata-research — raw idea shaper (pre-triage)
@@ -78,7 +78,7 @@ Only the `necessary` pieces move on to Define; the others remain named (they do 
 
 > **Canonical objective-completeness rule — single source of truth.** Apply `_shared/mala-pata-objective-completeness.md` verbatim; it supersedes any restatement in this skill. Do not paraphrase or re-derive it.
 
-Here (research) it stays a lightweight sweep: only adjacent-implied gaps enter the sharpened idea, broad-domain items go to a compact "not covered" checklist. Verdict wiring: unverified MISSING items only the human can answer → **SHARPEN**; a BROAD approach-fork → **PROCEED** is still allowed, but `size_signal: multi-unit` and Define carries `Spike candidates: <list>` — research does NOT route, triage decides.
+Here (research) the sweep stays PROPORTIONAL (not exhaustive — that is roadmap's job) but it is NOT optional and NOT a silent count. Apply the canonical in order: (1) **pick the completeness FRAME by the objective's KIND** (feature / documentation / data / process / `<other>`) — a documentation or non-feature ask does NOT sweep the feature lenses, it sweeps ITS model (Diátaxis/arc42/C4, etc.); (2) sweep that frame for MISSING items; (3) **PROPOSE them as a real list — research OVER-discovers and PROPOSES, the human TRIMS** (the `/mala-pata-roadmap` principle: "you propose too much, the human trims"; the failure is the human discovering in prod what research should have named). Adjacent-implied gaps enter the sharpened idea AND the MANDATORY close block (Phase 5, `Proposed additions`); broad-domain items go to the compact "not covered" checklist. A genuinely empty result is stated explicitly (`swept <frame>: <N> lenses, 0 gaps`), NEVER a silent omission. Verdict wiring: unverified MISSING items only the human can answer → **SHARPEN**; a BROAD approach-fork → **PROCEED** is still allowed, but `size_signal: multi-unit` and Define carries `Spike candidates: <list>` — research does NOT route, triage decides.
 
 ## Phase 2 — Heilmeier Catechism (answer what you know, ASK what only the human knows)
 
@@ -174,8 +174,14 @@ profile: infra | data | integration | bug | generic   # optional; spike mode onl
 | 1 | <question, verbatim from the 7> | <answer> | [asked] / [assumed] / [noted] |
 ## Define — sharpened idea (draft for triage)
 - What / Why / DoD(s) / Decisions made / Open decisions / Risk / Size signal / Spike candidates (if any)
+## Proposed additions (completeness sweep — what the objective needs, NOT requested)
+Frame swept: <feature | documentation | data | process | other>
+| Addition | Why the objective needs it | Provenance |
+|---|---|---|
+| <piece the human did not ask for> | <why the objective requires it> | [verified] / [inferred] |
+<!-- if nothing missing: "swept <frame>: <N> lenses, 0 gaps" — never omit this section -->
 ## DoR (hand-off gate): What ✓ · Why ✓ · DoD(s) ✓ (every requested rule covered) · Decisions ✓
-Completeness: lenses swept <N> · missing <M> · forks <F> (spike candidates <S>)
+Completeness: frame <feature|documentation|data|process|other> · lenses swept <N> · missing <M> · forks <F> (spike candidates <S>)
 ## Handoff
 
 Structure: Heilmeier Catechism (DARPA) + Double Diamond (Design Council) + objective-completeness (gap analysis / MECE / ISO 25010) + spike (Cynefin / XP spike). Verdict / size-signal / Left-OUT / Spike-candidates = house method.
@@ -215,9 +221,10 @@ Then the plain-language summary **as a table** (the verdict stays the line above
 | Size signal | one-unit \| multi-unit |
 
 > **Canonical structural-labels rule — single source of truth.** Apply `_shared/mala-pata-structural-labels.md` verbatim; it supersedes any restatement in this skill. Do not paraphrase or re-derive it.
-**Frozen close labels** — emit EXACTLY these, verbatim English, in this order: Title `Research:`; Field column `What it proposes` · `Why` · `What it will do` · `Problem size` · `What matters` · `Size signal` (Value for `Size signal` is the enum `one-unit | multi-unit`); verdict tokens `PROCEED` / `SHARPEN` / `RECONSIDER`; block labels `Verdict`, `Left OUT / pending`, `Doc`, `Next step`, `Structure`. Replacing a Field label with a case-specific one (for example "what was measured", "good news", "what shrinks") is a defect — put that content in the Value cell instead.
+**Frozen close labels** — emit EXACTLY these, verbatim English, in this order: Title `Research:`; Field column `What it proposes` · `Why` · `What it will do` · `Problem size` · `What matters` · `Size signal` (Value for `Size signal` is the enum `one-unit | multi-unit`); verdict tokens `PROCEED` / `SHARPEN` / `RECONSIDER`; block labels `Verdict`, `Proposed additions`, `Left OUT / pending`, `Doc`, `Next step`, `Structure`. Replacing a Field label with a case-specific one (for example "what was measured", "good news", "what shrinks") is a defect — put that content in the Value cell instead.
 
-- **Left OUT / pending** — MANDATORY **only if the signal is single-unit** (goes to an organic/loop/shot cycle, NOT roadmap). One line per piece from Phase 1e that fell out of scope (already-exists / derivable / extra): `<piece> — <why it stays out> — [skill rule | judgment]`. Nothing disappears silently. If multi-unit → this block does NOT go (the roadmap covers it with `Deferrable?`).
+- **Proposed additions** — MANDATORY, ALWAYS (any verdict, any size). The completeness sweep's result (Phase 1g): the pieces the OBJECTIVE needs that the human did NOT ask for — a real LIST the human trims, NOT a count. One line each: `<piece> — <why the objective needs it> — [verified | inferred]`. Research PROPOSES of more; the human removes. State the frame swept. If the sweep genuinely found nothing, say so explicitly (`swept <frame>: <N> lenses, 0 gaps`) — NEVER omit this block silently. **When the human's ask itself is "what is missing / which sections do I need", this block is the HEADLINE — put it ABOVE the summary table, not as a footnote.**
+- **Left OUT / pending** — MANDATORY **only if the signal is single-unit** (goes to an organic/loop/shot cycle, NOT roadmap). One line per piece from Phase 1e that fell out of scope (already-exists / derivable / extra): `<piece> — <why it stays out> — [skill rule | judgment]`. Nothing disappears silently. If multi-unit → this block does NOT go (the roadmap covers it with `Deferrable?`). (`Proposed additions` = what the objective NEEDS and the human did not ask; `Left OUT` = what the human proposed that is being dropped — they are opposite directions, never merge them.)
 - **Doc:** `mala-pata/research/<slug>.md`
 - **Next step — DEPENDS on the verdict:**
   - **PROCEED** → `/mala-pata-triage <slug>`, passing the draft of fields from Phase 3. **Always triage — it decides the lane, including whether this merits a roadmap; your `size_signal` is a hypothesis triage validates against the code, not a routing decision.**

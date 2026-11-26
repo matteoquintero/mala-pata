@@ -7,7 +7,30 @@ VERBATIM by `mala-pata-research` (lightweight sweep) and `mala-pata-roadmap` (St
 desired state). Neither skill restates the dimension list or the fork test; both point
 here. This file is rule-only: verdict wiring and routing stay in the consuming skill.
 
-## Dimension sweep (an OPEN list — prompts, not a fixed schema)
+## Pick the completeness FRAME first (by the objective's KIND) — MANDATORY before any sweep
+
+The objective is NOT always a software feature. A sweep is only as good as the frame it runs,
+so BEFORE sweeping, choose the completeness MODEL that matches what the objective IS, then sweep
+THAT frame (same spirit as `/mala-pata-standards` decomposing an area by its discipline's recognized
+internal model). Sweeping feature-lenses over a non-feature objective (e.g. a documentation ask) finds
+nothing and silently collapses completeness to "whatever the human listed" — the exact failure this
+step exists to prevent. Examples (OPEN — pick the fitting one, or name a better model for the kind):
+
+- **Feature / behavior change** → the **Dimension sweep** below (the default frame for a feature).
+- **Documentation / knowledge** → a documentation model: Diátaxis (tutorial / how-to / reference /
+  explanation) + arc42 / C4 (context, containers, components, data model, runtime, decisions/ADRs,
+  cross-cutting) + the sections the specific doc demands (an architecture doc, for instance: each table
+  and its domain grouping, the business-rules/engine layer, the test strategy, the UI component catalog,
+  the DB→UX flow).
+- **Data / schema** → entities, relations, migrations/backfill, retention, ownership, invariants.
+- **Process / runbook / operation** → preconditions, steps, expected output per step, failure/branch,
+  rollback, escalation.
+- **`<other>`** → name the kind and its recognized model; the list is explicitly OPEN.
+
+The chosen frame's lenses are what you sweep for MISSING items in the rest of this file. "Lens" below
+means a lens of the CHOSEN frame, not necessarily the feature list.
+
+## Dimension sweep (the DEFAULT frame for a FEATURE objective — an OPEN list, prompts not a fixed schema)
 
 For the restated objective, ask of each lens "what is MISSING for the objective to be
 fully reachable?" Record ONLY items that are `MISSING` or `unknown`, each with provenance:

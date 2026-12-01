@@ -3,7 +3,7 @@ name: mala-pata-atlas
 cognitive_tier: standard
 description: >
   READ-ONLY QA-coverage planner for a WHOLE large feature — maps the complete
-  testable surface (every functionality AND every DB table, anchored to the real
+  testable surface (every functionality AND its persistence/state surface, anchored to the real
   code), enumerates the cases systematically (equivalence partitions, boundary
   values, state transitions, error paths, pairwise), builds a MECE coverage
   matrix, and decomposes it into a RISK-ORDERED roadmap of walkthrough-units, by
@@ -20,18 +20,18 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "0.2.1"
+  version: "0.3.0"
 ---
 
 # /mala-pata-atlas — map the complete testable surface of a feature, before any walkthrough is written
 
 Input: **the one delivered by the CLI** — a **feature name / domain**, or a **roadmap slug/path** whose phases make up the feature.
 
-Your job: take a LARGE feature and **draw its atlas** — a complete map of what must be tested — by inventorying its whole testable surface (every functionality AND every DB table), enumerating the cases that surface demands, pinning them to a **coverage matrix**, and cutting that matrix into a **risk-ordered roadmap of walkthrough-units** so a big QA effort proceeds by phases and **nothing falls through the cracks**. It is to the walkthrough pipeline what `/mala-pata-roadmap` is to the lanes: the planning altitude above it.
+Your job: take a LARGE feature and **draw its atlas** — a complete map of what must be tested — by inventorying its whole testable surface (every functionality AND its persistence/state surface, in whatever shape the project stores state), enumerating the cases that surface demands, pinning them to a **coverage matrix**, and cutting that matrix into a **risk-ordered roadmap of walkthrough-units** so a big QA effort proceeds by phases and **nothing falls through the cracks**. It is to the walkthrough pipeline what `/mala-pata-roadmap` is to the lanes: the planning altitude above it.
 
 > **It plans coverage; it does not author scenarios.** It decides WHICH units exist, WHAT each must cover (functionalities + tables + case classes) and IN WHAT ORDER. It does NOT write the per-unit Given/When/Then core or the QA/customer lanes — that is `/mala-pata-walkthrough`. It does NOT seed (`/mala-pata-seed`), does NOT run a browser (`/mala-pata-walkthrough-start`), does NOT run a lane, does NOT create worktrees, does NOT write code. The only thing it ever writes is the atlas `.md`.
 > **It fills the leak between "big feature" and "QA that loses the thread."** A per-unit walkthrough derives scenarios from one PR/phase's artifacts — great per unit, blind to the whole. A big feature's QA needs a surface inventory (including the data layer) + a systematic case universe + a phased plan, or whole functionalities and tables never get tested and no one notices. This pass makes that surface and that plan explicit.
-> **The DB-table axis is first-class.** The feature's tables, their CRUD operations and their state columns/enums are a coverage dimension in their own right — not a side effect of exercising the UI. A table no walkthrough touches is an uncovered table, surfaced here.
+> **The persistence / state axis is first-class — in whatever shape THIS feature stores state.** The second coverage axis is the feature's persistence/state surface, and its SHAPE is the project's, not an assumption: relational **tables** (the common case), or documents (NoSQL), files/blobs, event streams, an external-API-backed store, or in-memory/component state. Pick the shape from the project's real stack (codegraph / `sdd-init`). That surface — with its CRUD/lifecycle operations and its state values/enums — is a coverage dimension in its own right, not a side effect of exercising the UI; an element of it that no walkthrough touches is uncovered, surfaced here. A feature with NO persistent surface (a pure frontend/library/CLI) declares this axis `n/a — no persistent surface`, never a forced-empty table.
 
 ## Requirements (orchestrate, do not reinvent)
 
@@ -63,9 +63,9 @@ State the scope boundary explicitly (what is IN this atlas, what is OUT). If the
 Map the WHOLE surface, in two axes, reuse-first (anchor to what the code really has — never invent a functionality or a table):
 
 - **Functionalities** — every user-observable behavior of the feature: screens, endpoints, commands, flows. One entry per observable behavior, not per internal function.
-- **DB tables** — every table/model the feature touches, and for each: its **CRUD operations** in scope and its **state columns / enums** (the lifecycle values a row moves through). This is the axis nothing else in the family inventories.
+- **Persistence / state surface** — every element of the feature's store, IN THE SHAPE the project actually uses (relational tables/models — the common case; or documents (NoSQL), files/blobs, event streams, external-API-backed records, component/config state), and for each: its **CRUD / lifecycle operations** in scope and its **state values / enums** (the lifecycle values it moves through). This is the axis nothing else in the family inventories. A feature with NO persistent surface (pure frontend/library/CLI) declares this axis `n/a — no persistent surface` — an honest n/a, never a forced-empty table.
 
-If an axis cannot be read from the code (a behavior with no unique marker, a table with no model), say so and estimate — never drop it silently from the map.
+If an axis cannot be read from the code (a behavior with no unique marker, a store with no explicit model), say so and estimate — never drop it silently from the map.
 
 ## Step 3 — Enumerate the cases (systematic, by test-design technique)
 
@@ -83,8 +83,8 @@ The output of this step is the raw case universe; it does not yet decide which w
 
 Collapse the case universe into a **coverage matrix** — the contract the roadmap is measured against:
 
-- Each **functionality** and each **table** appears as a row, with its case classes, and maps to the walkthrough-unit(s) that will cover it.
-- **MECE + 100% rule**: every functionality and every table is either **covered** by a unit or **explicitly deferred / out-of-scope** — named, with a reason, **never a silent drop**. A surface axis missing from the matrix is a gate failure.
+- Each **functionality** and each **persistence/state element** appears as a row, with its case classes, and maps to the walkthrough-unit(s) that will cover it.
+- **MECE + 100% rule**: every functionality and every persistence/state element is either **covered** by a unit or **explicitly deferred / out-of-scope** — named, with a reason, **never a silent drop**. A surface axis missing from the matrix is a gate failure. A feature with no persistent surface satisfies the second axis with the declared `n/a — no persistent surface`, not an empty row.
 - This is the "nothing gets lost" check: it is what guarantees the big feature's whole surface is accounted for before any walkthrough is written.
 
 ## Step 5 — Decompose into a roadmap of walkthrough-units (risk-ordered, phased)
@@ -109,21 +109,21 @@ On approval, write `<repo-root>/mala-pata/atlas/<slug>.md` (`mkdir -p` the folde
 
 ## Step 7 — Close (MANDATORY: BLUF + tables)
 
-**BLUF first** — one `Result:` line above the tables: `Result: ✓ atlas · <f> functionalities · <t> tables · <u> walkthroughs · <p> phases` (or `◐ partial: <reason>`).
+**BLUF first** — one `Result:` line above the tables: `Result: ✓ atlas · <f> functionalities · <t> persistence elements · <u> walkthroughs · <p> phases` (or `◐ partial: <reason>`).
 
 Then the **coverage matrix** — one surface axis per row:
 
 | Axis | Kind | Case classes | Covered by | Status |
 |---|---|---|---|---|
 | `<functionality 1>` | functionality | equivalence · boundary · error | WT-1, WT-3 | covered |
-| `<table 1>` | table | CRUD · state-transition · integrity | WT-2 | covered |
+| `<store element 1>` | table | CRUD · state-transition · integrity | WT-2 | covered |
 | `<axis 3>` | functionality | — | — | deferred (`<reason / gate>`) |
 
 **MECE check:** `surface axes: N · rows in matrix: N · silent drops: none` — the counts MUST match.
 
 Then the **walkthrough roadmap** — one unit per row, risk-ordered:
 
-| Walkthrough | Scope (functionalities + tables) | Case classes | Risk | Depends on | Delicacy | Phase |
+| Walkthrough | Scope (functionalities + persistence) | Case classes | Risk | Depends on | Delicacy | Phase |
 |---|---|---|---|---|---|---|
 | `WT-1 <name>` | `<fns + tables it owns>` | equivalence · boundary | high | — | medium | 1 |
 | `WT-2 <name>` | `<fns + tables it owns>` | CRUD · state | medium | WT-1 | low | 2 |
@@ -134,10 +134,10 @@ Then the **walkthrough roadmap** — one unit per row, risk-ordered:
   ```
   /mala-pata-walkthrough <WT-slug>   →   /mala-pata-seed <WT-slug>   →   /mala-pata-walkthrough-start <WT-slug>
   ```
-- **Structure:** `Requirements Traceability Matrix + ISO/IEC/IEEE 29119 (test design) + Equivalence Partitioning / Boundary Value Analysis / State-Transition / Pairwise (Myers) + Risk-Based Testing + per-table CRUD matrix + BDD / Living Documentation (North / Adzic). Coverage-matrix → risk-ordered roadmap-of-walkthroughs feeding the existing pipeline + the honest coverage ledger = house method.`
+- **Structure:** `Requirements Traceability Matrix + ISO/IEC/IEEE 29119 (test design) + Equivalence Partitioning / Boundary Value Analysis / State-Transition / Pairwise (Myers) + Risk-Based Testing + per-store CRUD matrix + BDD / Living Documentation (North / Adzic). Coverage-matrix → risk-ordered roadmap-of-walkthroughs feeding the existing pipeline + the honest coverage ledger = house method.`
 
 **Frozen structural label set** (this block applies `_shared/mala-pata-structural-labels.md` verbatim — emit these EXACTLY, in English, even when the conversation is in another language; only Value/Evidence content and surrounding prose are localized):
-`Result:` · matrix headers `Axis | Kind | Case classes | Covered by | Status` · kind tokens `functionality` `table` · status tokens `covered` `deferred` `out-of-scope` · `MECE check:` · roadmap headers `Walkthrough | Scope (functionalities + tables) | Case classes | Risk | Depends on | Delicacy | Phase` · risk tokens `high` `medium` `low` · delicacy tokens `low` `medium` `high` · `Ledger` · `Target:` · `Next step` · `Structure:`. Rows are one-per-axis / one-per-unit. No label is translated, renamed or added.
+`Result:` · matrix headers `Axis | Kind | Case classes | Covered by | Status` · kind tokens `functionality` + the persistence shape (`table` | `document` | `file` | `stream` | `external` | `state` | `n/a`) · status tokens `covered` `deferred` `out-of-scope` · `MECE check:` · roadmap headers `Walkthrough | Scope (functionalities + persistence) | Case classes | Risk | Depends on | Delicacy | Phase` · risk tokens `high` `medium` `low` · delicacy tokens `low` `medium` `high` · `Ledger` · `Target:` · `Next step` · `Structure:`. Rows are one-per-axis / one-per-unit. No label is translated, renamed or added.
 
 This block is the only way to close on the happy path. **Only exceptions:** Phase 0 read-only stance; the Step 1 STOP when the feature cannot be bounded; the Step 6 gate question (`domain`/branch) before writing.
 

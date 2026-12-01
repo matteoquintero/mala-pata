@@ -68,6 +68,12 @@ different repos, never share a file name.
    parser error, open nothing. Validation unavailable (no `tomllib`/`tomli`) is also a STOP.
 4. **Open serially**, short pause (~2s) between tabs: `<warp-open> "warp://tab_config/mpl-<run-id>-<slug>"`.
    Default target is a new tab in the ACTIVE window; `?new_window=true` opens a new window instead.
+   **Pace opening per the resource governor (`_shared/mala-pata-ci-topology.md`), CI-topology-aware:** the
+   consumer acquires a machine-wide semaphore slot (`<local-sem-acquire>`, `N = local_heavy_slots`) and —
+   ONLY when the project declares `ci.runners: self-hosted-local` — waits for `<cpu-idle> ≥ cpu_idle_floor`
+   BEFORE each open; it records the marker `governor: slot <i>/<N> · cpu-idle <X>%` in the tab's prompt.
+   **Fail-open:** can't read the declared fields, the load, or a slot → open anyway (never wedge a wave).
+   For `ci.runners: cloud` / `self-hosted-remote` the semaphore is host hygiene only, with no CPU gate.
 5. **Verify each tab**: poll for `<sentinel>` up to a generous timeout (default ~60s; a cold Warp start
    can be slow). Optional extra evidence, never required: `warpctrl --output-format json tab list` (only
    if the user has Warp's control CLI; it is not generally available).

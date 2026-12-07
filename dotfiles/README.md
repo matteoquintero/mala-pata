@@ -21,6 +21,15 @@ nvim            # first launch: LazyVim installs all plugins at the pinned versi
 
 The script installs nvim `v0.11.6` (official release tarball — Ubuntu's `apt` nvim is too old for LazyVim), the system deps, and drops the config at `~/.config/nvim` (backing up anything already there).
 
+**Run it in parts** — each is independent and idempotent, so you don't have to re-run everything (e.g. if nvim is already installed, just sync the config):
+
+```bash
+bash mala-pata/dotfiles/install.sh config   # only drop the config at ~/.config/nvim
+bash mala-pata/dotfiles/install.sh deps      # only the system dependencies
+bash mala-pata/dotfiles/install.sh nvim      # only install nvim v0.11.6
+bash mala-pata/dotfiles/install.sh           # all three (first-time restore)
+```
+
 ### Restore manually
 
 1. **nvim 0.11.6** (do NOT use `apt install neovim` — it is too old):

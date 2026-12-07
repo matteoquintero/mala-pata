@@ -1,6 +1,7 @@
 ---
 name: mala-pata-roadmap
 cognitive_tier: heavy
+model_pin: fable   # per-phase pin over the tier (model-policy.md) — deepest reasoning; xhigh on Codex
 description: >
   Planning layer ABOVE the lanes (organic/loop), routed by /mala-pata-triage.
   Receives ONE large objective, analyzes it, researches how it is solved (web + how the big players
@@ -16,7 +17,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "2.24.1"
+  version: "2.24.2"
 ---
 
 # /mala-pata-roadmap — large objective → DAG of unit-sized phases (organic or loop)

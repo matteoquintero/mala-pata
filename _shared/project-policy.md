@@ -25,6 +25,10 @@ delivery_strategy: ask-on-risk | auto-chain | single-pr | exception-ok
 model_tiers:                   # optional — override the shipped model-policy default (rule: model-policy.md)
   claude: { heavy: opus, standard: sonnet, light: sonnet }   # omit a tier to keep its default
   codex:  { heavy: high, standard: medium, light: low }       # effort levels: low|medium|high|xhigh|max
+phase_models:                  # optional — per-phase pin that OVERRIDES the tier (the frontier exception)
+  research: { claude: fable, codex: xhigh }                   # default pins: research / roadmap / art → fable
+  roadmap:  { claude: fable, codex: xhigh }
+  art:      { claude: fable, codex: xhigh }
 ---
 <one paragraph of any project-specific delivery notes a field cannot capture>
 ```
@@ -49,6 +53,10 @@ default. Resolution is per tier, per runtime: the project value wins, else the d
 real Claude model alias or a real Codex effort level (`low|medium|high|xhigh|max`); on an unrecognized
 value the lane falls back to the default for that tier and warns in one line (never blocks). This is how a
 project runs its own models — e.g. point `light: haiku` to save cost on the read-only lanes.
+`phase_models` is the finer lever: a per-phase pin that OVERRIDES the tier (resolution: `phase_models` →
+`model_tiers` → tier default). The shipped default pins `research` / `roadmap` / `art` to `fable` (Claude's
+frontier reasoning model; `xhigh` on Codex) — the deepest reasoning phases — while the rest of `heavy`
+stays `opus`. Widen or narrow the pin by declaring phases here.
 
 ## CI topology & local resource governor
 

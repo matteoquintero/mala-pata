@@ -10,11 +10,15 @@
 #   5. Deploys the _shared rules (prefixed symlinks) via _shared/deploy-shared.sh.
 #   6. Installs the hooks to ~/.mala-pata/bin/ and wires them into ~/.claude/settings.json
 #      (Stop: output-lint · PreToolUse(Bash): fs-guard), with a backup, unless --no-hooks.
+#   7. Assembles the mala-pata-owned blocks into the agents' GLOBAL config (CLAUDE.md /
+#      AGENTS.md) via bin/mala-pata-assembler.py — idempotent, backed up, survives gentle
+#      sync (our markers live outside gentle's), unless --no-assembler.
 #
 # Usage:
-#   ./install.sh               install (keeps existing skills in ~/.agent-skills)
-#   ./install.sh --update      overwrite ~/.agent-skills from this repo (after a git pull)
-#   ./install.sh --no-hooks    skip step 6
+#   ./install.sh                 install (keeps existing skills in ~/.agent-skills)
+#   ./install.sh --update        overwrite ~/.agent-skills from this repo (after a git pull)
+#   ./install.sh --no-hooks      skip step 6
+#   ./install.sh --no-assembler  skip step 7 (do not touch global CLAUDE.md / AGENTS.md)
 # Env overrides:
 #   MALA_PATA_CODEX_SKILLS     Codex skill root (default ~/.codex/skills)
 set -euo pipefail
@@ -25,12 +29,14 @@ CLAUDE_ROOT="$HOME/.claude/skills"
 CODEX_ROOT="${MALA_PATA_CODEX_SKILLS:-$HOME/.codex/skills}"
 UPDATE=0
 HOOKS=1
+ASSEMBLER=1
 
 for arg in "$@"; do
   case "$arg" in
     --update) UPDATE=1 ;;
     --no-hooks) HOOKS=0 ;;
-    -h|--help) sed -n '2,20p' "$0"; exit 0 ;;
+    --no-assembler) ASSEMBLER=0 ;;
+    -h|--help) sed -n '2,24p' "$0"; exit 0 ;;
     *) echo "error: unknown option: $arg (see --help)" >&2; exit 1 ;;
   esac
 done
@@ -177,6 +183,13 @@ elif [ "$HOOKS" -eq 1 ]; then
   say "hooks: skipped (Claude Code not found)"
 else
   say "hooks: skipped (--no-hooks)"
+fi
+
+# --- 7. assemble owned blocks into the agents' global config -------------------------------
+if [ "$ASSEMBLER" -eq 1 ]; then
+  python3 "$REPO/bin/mala-pata-assembler.py" || warn "assembler reported an issue (global config left as-is)"
+else
+  say "assembler: skipped (--no-assembler)"
 fi
 
 say "done. Verify: open Claude Code and type /mala-pata-triage"

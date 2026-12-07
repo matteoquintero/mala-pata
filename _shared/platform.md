@@ -21,6 +21,7 @@ hard-coding one platform's command. Detect the platform ONCE per run with `uname
 | `<proc-cwd> <pid>` — a process's working directory | `lsof -a -p <pid> -d cwd -Fn` (line starting `n`) | `readlink /proc/<pid>/cwd` |
 | `<toml-check> <file>` — parse-validate a TOML file | `python3 -c 'import tomllib,sys; tomllib.load(open(sys.argv[1],"rb"))' <file>` | same; needs Python ≥ 3.11 (`tomllib`). On older Python try `tomli` (`import tomli as tomllib`); if neither imports, STOP and report "TOML validation unavailable — install Python ≥ 3.11 or `pip install tomli`". Never open an unvalidated config. |
 | `<install> <pkg>` — install a CLI dependency | `brew install <pkg>` | `brew install <pkg>` with Homebrew on Linux (the `gentleman-programming/tap/gentle-ai` formula ships `linux_amd64` / `linux_arm64` builds), or the distro package (`sudo apt install gh`) |
+| `<cpu-idle>` — CPU idle %, a real saturation signal (NEVER load average) | `top -l 2 -s 1 -n 0` and parse the **second** `CPU usage:` line's `% idle` (the first sample is since-boot and useless) | read `/proc/stat` `cpu` line twice ~1s apart and compute `100 * Δidle / Δtotal` (or `mpstat 1 1` → `%idle`) |
 
 Tool facts both columns rely on: `open` / `xdg-open` exit 0 even when nothing opens, so their exit code
 is never proof of anything; `pgrep`, `readlink`, `bash`, `git`, `rsync` exist on both.
@@ -56,6 +57,21 @@ Rules:
   releasing, and a reclaimed-then-reacquired lock is distinguishable.
 - A crashed holder leaves a stale lock; the `<lock-stale?>` reclaim (dead pid OR TTL) prevents a
   permanent wedge. Default TTL = the action's generous expected max (minutes), never seconds.
+
+### Counting semaphore — N slots (built on the atomic lock)
+
+A COUNTING semaphore (at most `N` holders of a shared resource at once, e.g. the machine-wide cap on
+concurrent heavy local operations of `ci-topology.md`) is `N` named slot-locks on one shared path:
+
+| Primitive | Both platforms |
+|---|---|
+| `<local-sem-acquire> <semdir> <N>` | try `<lock-acquire> "<semdir>/slot-0"` … `slot-<N-1>` in order; the FIRST that succeeds is your slot (remember which). All `N` held → wait and retry (bounded), reclaiming any slot whose holder is dead/stale via `<lock-stale?>` before giving up. |
+| `<local-sem-release> <semdir> <slot>` | `<lock-release>` the exact slot you acquired (verify its `owner` carries your `run-token`); never release a slot you did not take. |
+
+- `<semdir>` is a MACHINE-WIDE path so every tab AND every session counts against the same `N`
+  (`${TMPDIR:-/tmp}/mala-pata-sem/<resource>`), NOT a per-worktree path.
+- Fail-open: if acquisition cannot complete (parse error, FS error), PROCEED without a slot and warn —
+  the semaphore paces work, it must never deadlock a wave.
 
 ## Linux probe (human-run, once per machine; flips the PROVISIONAL status)
 

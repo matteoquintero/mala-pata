@@ -16,6 +16,10 @@ integration_base: main | development | <the branch features merge into>
 ci:
   present: true | false        # does the repo run CI on PRs/pushes?
   gate: true | false           # must CI be green before a change lands?
+  runners: cloud | self-hosted-local | self-hosted-remote   # WHERE CI runs — decides if local load couples to CI (rule: ci-topology.md)
+  local_suite: full | focused | none   # how much test the lanes run locally per tab (the rest is left to CI)
+  local_heavy_slots: 2         # machine-wide cap on concurrent heavy local ops (suites/builds) across ALL tabs/sessions
+  cpu_idle_floor: 20           # % — gate the next tab only when runners=self-hosted-local and CPU idle < this
 code_delivery: pr | direct     # code changes: open a PR, or push direct to the base?
 delivery_strategy: ask-on-risk | auto-chain | single-pr | exception-ok
 model_tiers:                   # optional — override the shipped model-policy default (rule: model-policy.md)
@@ -45,6 +49,15 @@ default. Resolution is per tier, per runtime: the project value wins, else the d
 real Claude model alias or a real Codex effort level (`low|medium|high|xhigh|max`); on an unrecognized
 value the lane falls back to the default for that tier and warns in one line (never blocks). This is how a
 project runs its own models — e.g. point `light: haiku` to save cost on the read-only lanes.
+
+## CI topology & local resource governor
+
+The `ci` block's `runners` / `local_suite` / `local_heavy_slots` / `cpu_idle_floor` fields declare HOW this
+project does CI, so the orchestrator never ASSUMES a topology (canonical: `ci-topology.md`). Omit them to
+take the defaults (`runners: cloud`, `local_suite: full`, `local_heavy_slots: 2`, `cpu_idle_floor: 20`).
+The machine-wide semaphore (protect the host) applies in EVERY topology; the CPU-idle gate applies ONLY
+when `runners: self-hosted-local` (runners share this machine, so local load couples to CI). This is what
+makes the suite work for ANY CI — cloud, self-hosted, or none — instead of one baked-in shape.
 
 ## Who writes / reads it
 

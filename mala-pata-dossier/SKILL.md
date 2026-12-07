@@ -5,7 +5,7 @@ description: CREATES a project DISCOVERY document — captures what the client a
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "0.3.1"
+  version: "0.4.0"
 ---
 
 # /mala-pata-dossier — capture project discovery (does not propose the solution)
@@ -31,7 +31,7 @@ Check: `command -v <tool>` (CLI) or `claude mcp list` (MCP). If a mandatory tool
 
 ## Principles (proven, not invented)
 
-- **The 6-question framework (house synthesis).** The spine of the document: (1) Why? [CLARIFY] the objective with a number; (2) How is it today? [MAP] current flow + where it hurts; (3) What is it made of? [DECOMPOSE] 6 branches = Intents / Identity / Integrations / Human / Channel / Measurement; (4) Where do I start? [VERSION 1] MVP prioritized by value / ease / risk; (5) How do I know it worked? [MEASURE] metrics today → target; (6) What can go wrong? [PROTECT] risks + mitigation. It has **NO published external source** — it is a house synthesis; dossier OWNS the method and does NOT fake a citation.
+- **The 6-question framework (house synthesis).** The spine of the document: (1) Why? [CLARIFY] the objective with a number; (2) How is it today? [MAP] current flow + where it hurts; (3) What is it made of? [DECOMPOSE] the branches that fit the PROJECT'S KIND — for a conversational / omnichannel-automation product: Intents / Identity / Integrations / Human / Channel / Measurement; for a data product, a transactional app, a content platform, a physical/embedded product, etc., pick that kind's decomposition set (the list is OPEN — same frame-by-kind idea as `_shared/mala-pata-objective-completeness.md`); NEVER force the assistant branches onto a project they do not fit; (4) Where do I start? [VERSION 1] MVP prioritized by value / ease / risk; (5) How do I know it worked? [MEASURE] metrics today → target; (6) What can go wrong? [PROTECT] risks + mitigation. The CLARIFY→PROTECT spine is domain-neutral; only the DECOMPOSE branch-set is kind-specific. It has **NO published external source** — it is a house synthesis; dossier OWNS the method and does NOT fake a citation.
 - **Diátaxis** (Procida): the traceability doc and the client questionnaire share the discovery core but differ in audience → two renders, never one mixed doc.
 - **JTBD / switch interview** (Moesta): the question STYLE for the client questionnaire — anchor each answer in a concrete past event ("la última vez que…"), keep questions open, avoid leading questions.
 - **BRD structure wrapping** (BABOK-adjacent): the traceability doc wraps the 6 questions with an executive-summary header, a stakeholders map, a RAID log (risks / assumptions / constraints / dependencies) and a sign-off; nonessential sections are marked `N/A`, never dropped.
@@ -82,7 +82,7 @@ last_reviewed: <ISO 8601>
 | Header / executive summary | Project, client, participants, date, one-line objective. |
 | Q1 Why? [CLARIFY] | The objective with a NUMBER (the measurable target). |
 | Q2 How is it today? [MAP] | Current flow + where it hurts + volume. |
-| Q3 What is it made of? [DECOMPOSE] | The 6 branches (Intents / Identity / Integrations / Human / Channel / Measurement) + a stakeholders / actors map. |
+| Q3 What is it made of? [DECOMPOSE] | The decomposition branches for the project's KIND (the conversational/automation set Intents / Identity / Integrations / Human / Channel / Measurement, or the set that fits a data / transactional / content / physical-product project — frame-by-kind, OPEN) + a stakeholders / actors map. |
 | Q4 Where do I start? [VERSION 1] | The MVP + a value / ease / risk priority matrix. |
 | Q5 How do I know it worked? [MEASURE] | Metrics today → target. |
 | Q6 What can go wrong? [PROTECT] | RAID log: risks + assumptions + constraints + dependencies + mitigation. |

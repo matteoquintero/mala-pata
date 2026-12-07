@@ -5,7 +5,7 @@ description: Executes a ROADMAP as a done-aware, route-aware hybrid-by-waves del
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.8.0"
+  version: "1.9.0"
 ---
 
 # /mala-pata-roadmap-orchestrate-start — Run a ROADMAP in WAVES (route-aware launch + central delivery)
@@ -121,7 +121,7 @@ Relay the merge decision per the **cached delivery strategy**:
 
 **CI after merge (sibling of 4.4)**: actively check the run (`gh run list` / `gh run view`, or the project's tool); ALL stages green before cleanup. Red → STOP with the failing step's log, do not clean that phase; dependents stay blocked.
 
-**Cleanup (central, after each phase merges and CI is green)** — from OUTSIDE the worktree (you run in the main repo): kill background processes the tab left, `git -C <ABS-repo> worktree remove <ABS-worktree>` + `git -C <ABS-repo> worktree prune`, delete the merged branch local (`git branch -d`, never `-D`) and remote (`git push origin --delete <branch>`, unless already removed by `--delete-source-branch`). **Seeds STAY** (never wipe the shared test DB); remove only **cycle-only fixtures** provably this run's (change-scoped namespace/ids/run-tag; a throwaway DB/schema the cycle created); ownership not provable → leave and report. Never clean a phase whose merge did not reach green. Report in one line what was removed vs kept.
+**Cleanup (central, after each phase merges and CI is green)** — from OUTSIDE the worktree (you run in the main repo): kill background processes the tab left, `git -C <ABS-repo> worktree remove <ABS-worktree>` + `git -C <ABS-repo> worktree prune`, delete the merged branch local (`git branch -d`, never `-D`) and remote (`git push origin --delete <branch>`, unless already removed by `--delete-source-branch`). **Seeds STAY** (never wipe the shared test DB); remove only **cycle-only fixtures** provably this run's (change-scoped namespace/ids/run-tag; a throwaway DB/schema the cycle created); ownership not provable → leave and report. Never clean a phase whose merge did not reach green. **Close finished tabs** (teardown of `_shared/mala-pata-wave-launch.md`): `<tab-close>` a tab whose `.phase-status.json` is `pr-ready` AND whose phase merged this delivery, then release its governor slot (`<local-sem-release>`); KEEP + list any tab that is `parked`/`failed`, `smoke: needs-human`, has `parked_decisions`, or was held at the merge gate — default KEEP on any doubt, never close a report the human must read. Report in one line what was removed vs kept, plus `tabs: closed <n> (merged, captured) · kept <m> open — <phase>: <why>`.
 
 **Advance the base / boundary.** After the wave's merges `fetch` again; the next round derives readiness from the NEW `origin/<base>`, and its worktrees are created off the post-merge integration state.
 

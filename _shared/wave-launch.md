@@ -105,9 +105,36 @@ different repos, never share a file name.
    `Launch` ∈ `warp-tab | warp-window | terminal | manual`. `Evidence` = `sentinel` (+ extra if any;
    `sentinel (late)` or `<agent> cwd (late)` when step 6 caught a late start) or `none — paste command`.
 
+## Teardown — close finished tabs (after central delivery)
+
+Opening tabs without ever closing them leaves finished tabs accumulating, which wastes resources and
+feeds the saturation the resource governor fights. After the wave's CENTRAL delivery, the consumer tears
+down each phase's tab by its `.phase-status.json` marker (`_shared/mala-pata-phase-status.md`) — close the
+ones whose result is fully captured, KEEP the ones a human still has to read.
+
+**Close / keep decision (per phase):**
+
+| Marker state | Action |
+|---|---|
+| `status: pr-ready` AND this phase was MERGED in this delivery | **close** — `pr-ready` already means clean/green, smoke pass·n/a, RDD ok, no parked decisions; the handoff the orchestrator needed is in the marker, nothing human-only is left in the scrollback |
+| `status: parked` or `status: failed` | **KEEP** + list it — the human must read `reason` / continue there |
+| `smoke: needs-human`, or `parked_decisions` non-empty, or `rdd: consent-pending`/`declined` | **KEEP** + list it |
+| `pr-ready` but NOT merged (held at the merge gate) | **KEEP** — the human is still deciding |
+| no marker, unreadable marker, or `<tab-close>` can't find the pane pid | **KEEP** (default on any doubt — a lingering tab is cheap; a lost report is not) |
+
+**To close:** `<tab-close> <ABS-worktree>` (platform.md — HUP the agent process whose cwd is that worktree
+only), then **release the phase's governor slot** (`<local-sem-release>`, `_shared/mala-pata-ci-topology.md`)
+so the freed capacity returns to the machine-wide semaphore. The `.phase-status.json` marker is removed by
+the normal central cleanup, not here.
+
+**Report** (one line): `tabs: closed <n> (merged, captured) · kept <m> open — <phase>: <why>, …`. Never
+report a tab closed unless `<tab-close>` confirmed its process was terminated; on fail-open say `kept
+(close failed)`.
+
 ## Rules
 
 - Frozen label set for the report: `Slug`, `Worktree`, `Launch`, `Evidence`; enum `warp-tab`, `warp-window`, `terminal`, `manual`.
+- Teardown report label: `tabs:` with `closed` / `kept`; KEEP on any doubt, never close a `parked`/`failed`/`needs-human` tab or one with a live mid-work agent.
 - A tab is launched only after its TOML parsed. A tab is reported launched only after its sentinel exists.
 - Tab color = the agent (Agents table), nothing else. One agent per tab.
 - Agent not in the Agents table, terminal not Warp, or platform neither macOS nor Linux: skip this

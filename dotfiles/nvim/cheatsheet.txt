@@ -1,0 +1,87 @@
+# Cheatsheet de nvim para el menú de SwiftBar (nvim-keys.1h.sh)
+#
+# Formato:   categoría | teclas | descripción
+# Destacado: empezá la línea con *  (aparece arriba, a un clic)
+# SPC = Espacio (leader).  Teclado LA: no hay "\" → localleader es "|"
+# Todo verificado contra LazyVim instalado (nvim 0.11).
+
+# ── Destacados (día a día) ────────────────────────────────
+* Git       | SPC g w  | Cambiar de worktree
+* Archivos  | SPC SPC  | Buscar archivo
+* Archivos  | SPC /    | Buscar texto en el proyecto
+* Texto     | ci"      | Cambiar dentro de comillas
+* Código    | gd       | Ir a la definición
+* Archivos  | -        | Oil: carpeta padre
+* Git       | SPC g g  | Lazygit
+* Ayuda     | SPC s k  | Buscar cualquier atajo
+
+# ── Movimiento ────────────────────────────────────────────
+Movimiento  | w / b    | Palabra siguiente / anterior
+Movimiento  | 0 ^ $    | Inicio / primer carácter / fin de línea
+Movimiento  | gg / G   | Inicio / fin del archivo
+Movimiento  | f x      | Saltar al carácter x (; repite)
+Movimiento  | %        | Saltar al paréntesis/llave pareja
+Movimiento  | C-d C-u  | Media página abajo / arriba
+Movimiento  | *        | Buscar la palabra bajo el cursor
+Movimiento  | { / }    | Párrafo anterior / siguiente
+
+# ── Text objects (verbo + i/a + objeto) ───────────────────
+Texto       | ci"      | Cambiar dentro de comillas
+Texto       | ciq      | Cambiar dentro de cualquier comilla
+Texto       | di(      | Borrar dentro de paréntesis
+Texto       | ca{      | Cambiar llaves incluidas
+Texto       | yiw      | Copiar la palabra
+Texto       | cit      | Cambiar dentro de un tag HTML
+Texto       | vif      | Seleccionar el cuerpo de la función
+Texto       | dap      | Borrar el párrafo
+
+# ── Edición ───────────────────────────────────────────────
+Edición     | u / C-r  | Deshacer / rehacer
+Edición     | .        | Repetir el último cambio
+Edición     | dd yy p  | Borrar / copiar línea / pegar
+Edición     | gcc      | Comentar línea
+Edición     | A-j A-k  | Mover línea abajo / arriba
+Edición     | > / <    | Indentar (en visual)
+Edición     | J        | Unir con la línea de abajo
+Edición     | qa ... q  | Grabar macro en a (@a la corre)
+
+# ── Archivos y buscar ─────────────────────────────────────
+Archivos    | SPC SPC  | Buscar archivo
+Archivos    | SPC /    | Buscar texto (grep)
+Archivos    | SPC f r  | Archivos recientes
+Archivos    | SPC ,    | Buffers abiertos
+Archivos    | SPC e    | Explorador
+Archivos    | -        | Oil: carpeta padre
+Archivos    | SPC E    | Oil flotante
+
+# ── Código / LSP ──────────────────────────────────────────
+Código      | gd       | Ir a la definición
+Código      | gr       | Referencias
+Código      | K        | Documentación (hover)
+Código      | gpd      | Preview de definición flotante
+Código      | SPC c a  | Code action
+Código      | SPC c r  | Renombrar símbolo
+Código      | SPC c f  | Formatear
+Código      | ] d  [ d | Siguiente / anterior diagnóstico
+Código      | SPC x x  | Lista de diagnósticos (Trouble)
+
+# ── Git ───────────────────────────────────────────────────
+Git         | SPC g g  | Lazygit
+Git         | SPC g w  | Cambiar de worktree
+Git         | SPC g b  | Blame
+Git         | SPC g o  | Abrir en el navegador
+Git         | SPC g f  | Historial del archivo
+Git         | ] h  [ h | Siguiente / anterior cambio (hunk)
+
+# ── Ventanas y buffers ────────────────────────────────────
+Ventanas    | S-h S-l  | Buffer anterior / siguiente
+Ventanas    | SPC b d  | Cerrar buffer
+Ventanas    | SPC -    | Dividir abajo
+Ventanas    | SPC |    | Dividir a la derecha
+Ventanas    | C-h/j/k/l| Moverse entre ventanas
+Ventanas    | SPC z    | Zen mode
+
+# ── Ayuda ─────────────────────────────────────────────────
+Ayuda       | SPC      | Esperar: which-key muestra opciones
+Ayuda       | SPC s k  | Buscar cualquier atajo
+Ayuda       | SPC l    | Lazy (plugins)

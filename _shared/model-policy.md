@@ -54,6 +54,23 @@ pass@1).
 Aliases (`opus`/`sonnet`/`haiku`) are preferred over pinned 5-family ids so the policy survives model
 updates. A project that wants the cheapest `light` sets `light: haiku` (Claude) in its override.
 
+## Per-phase model pin (overrides the tier — the frontier exception)
+
+A FEW phases are the deepest open-ended reasoning/design in the suite, where the frontier reasoning model
+earns its cost even above `heavy`'s default. Those phases are PINNED to a model regardless of their tier;
+the pin wins over the tier and is itself configurable.
+
+| Phase | Claude pin | Codex pin | Why |
+|---|---|---|---|
+| `research` (+ spike) | `fable` | `xhigh` | open-ended idea-shaping / sharpening — Fable 5.2 leads the Intelligence Index (65 vs 59 Opus); this is its zone |
+| `roadmap` | `fable` | `xhigh` | decomposing a large objective into a correct DAG — deepest planning reasoning |
+| `art` | `fable` | `xhigh` | visual-judgment / design-director reasoning |
+
+Every OTHER `heavy` phase (`sdd-design`, `sdd-propose`, `sdd-preview`, `bug`) keeps the `heavy` default
+(`opus` / `high`) — Fable is scoped to these three **for now**, deliberately (cost); widen the pin by
+declaring more phases. `fable` is a Claude model (Claude 5 family) with no Codex equivalent, so on Codex
+the pin is the highest effort (`xhigh`) on the session model, not a different model.
+
 ## Override — anyone configures their own models
 
 The default above is overridden per project in `mala-pata/project-policy.md` (the existing declared-policy
@@ -63,10 +80,16 @@ file — rule: `project-policy.md`), under a `model_tiers:` block. A declared fi
 model_tiers:            # optional; omit any tier to keep its default
   claude: { heavy: opus, standard: sonnet, light: sonnet }
   codex:  { heavy: high, standard: medium, light: low }
+phase_models:           # optional; per-phase pin that OVERRIDES the tier (the frontier exception)
+  research: { claude: fable, codex: xhigh }
+  roadmap:  { claude: fable, codex: xhigh }
+  art:      { claude: fable, codex: xhigh }
 ```
 
-**Resolution order (first that exists wins):** the project's `model_tiers.<runtime>.<tier>` → the DEFAULT
-table above. Resolve per tier, per runtime — a partial override keeps the default for the tiers it omits.
+**Resolution order (first that exists wins):** the project's `phase_models.<phase>.<runtime>` → the shipped
+per-phase pin → the project's `model_tiers.<runtime>.<tier>` → the DEFAULT tier table above. A per-phase pin
+wins over the tier; resolve per phase first, then per tier, per runtime — a partial override keeps the
+default for whatever it omits.
 A value must be a real model alias (Claude) or a real effort level `low|medium|high|xhigh|max` (Codex);
 on an unrecognized value, fall back to the default for that tier and warn in one line (never block).
 

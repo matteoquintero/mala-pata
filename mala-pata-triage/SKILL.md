@@ -5,7 +5,7 @@ description: Single front-door of mala-pata. Trigger — any change request, BEF
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.20.0"
+  version: "1.20.1"
 ---
 
 # /mala-pata-triage — Entry router (decides, does not execute)
@@ -26,7 +26,7 @@ This skill does not orchestrate hard tools: it only decides the lane. It has no 
 
 ## Phase 0 — Authorize (read-only guard)
 
-Is the request to PRODUCE a DELIVERABLE? A deliverable may be CODE or NON-code — a document, an ideation, a design, a research / finding, or an operational step (`_shared/mala-pata-deliverable-kind-executors.md`). Each is a routable request. Only PURE Q&A — investigation, explanation, review, audit or comparison that you answer from your own knowledge or a read, producing NO artifact — is **read-only**: answer directly and done (not a mala-pata lane).
+Is the request to PRODUCE a DELIVERABLE? A deliverable may be CODE or NON-code — a document, a research / finding (an ideation or a design is a research on a topic), or an operational step (`_shared/mala-pata-deliverable-kind-executors.md`). Each is a routable request. Only PURE Q&A — investigation, explanation, review, audit or comparison that you answer from your own knowledge or a read, producing NO artifact — is **read-only**: answer directly and done (not a mala-pata lane).
 
 If there is intent to produce a deliverable (code OR non-code), continue — Phase 0.7 detects the kind.
 
@@ -43,10 +43,10 @@ If the arg is a roadmap phase slug (invoked for a roadmap phase), remember it: i
 
 ## Phase 0.7 — Deliverable kind (code is the DEFAULT; a non-code kind routes to its executor)
 
-Mala Pata's finality is NOT only code. Before the form gate, detect the request's **deliverable kind** — apply `_shared/mala-pata-deliverable-kind-executors.md` verbatim (its detection cues + executor map; the kinds are frozen in `_shared/mala-pata-phase-kind.md`: `code | doc | ideation | design | research | spike | ops`). Code is the DEFAULT: a request with no non-code signal is `code`.
+Mala Pata's finality is NOT only code. Before the form gate, detect the request's **deliverable kind** — apply `_shared/mala-pata-deliverable-kind-executors.md` verbatim (its detection cues + executor map; the kinds are frozen in `_shared/mala-pata-phase-kind.md`: `code | doc | research | spike | ops` — an ideation or a design is a `research`/`spike` on a topic, or a `doc`, NOT its own kind). Code is the DEFAULT: a request with no non-code signal is `code`.
 
 - **`code`** → continue to Phase 1; the form gate AND the lane decision below are UNCHANGED (nothing changes for a code deliverable).
-- **`doc` / `ideation` / `design` / `research` / `spike` / `ops`** → the route is that kind's EXECUTOR from the map, NOT shot/organic/loop. The What/DoD form gate still applies (as the deliverable's objective), but you answer `→ run <executor>` for the kind (e.g. `doc → /mala-pata-runbook`, `research → /mala-pata-research`, `spike → /mala-pata-research --spike`, `ops → attested, no skill`). A multi-unit non-code objective is still a **roadmap** (Phase 2) whose phases carry their own kinds — a roadmap may be 100% non-code.
+- **`doc` / `research` / `spike` / `ops`** → the route is that kind's EXECUTOR from the map, NOT shot/organic/loop. The What/DoD form gate still applies (as the deliverable's objective), but you answer `→ run <executor>` for the kind (e.g. `doc → /mala-pata-runbook`, `research → /mala-pata-research`, `spike → /mala-pata-research --spike`, `ops → attested, no skill`). A multi-unit non-code objective is still a **roadmap** (Phase 2) whose phases carry their own kinds — a roadmap may be 100% non-code.
 - **On a kind tie** (could be code or a doc, etc.) → ask ONE question, stop, wait. NEVER guess a non-code route over the code default without a signal; NEVER dead-end a non-code deliverable as "read-only".
 
 Triage still EXECUTES NOTHING — it answers WHICH executor to run, same as for a lane.
@@ -105,7 +105,7 @@ If the project has no captured standard yet, say so in one line and continue (th
 
 Apply `_shared/mala-pata-output-contract.md`: reason through the gate INTERNALLY (never as emitted text); emit ONLY the shape below — same lines, same columns, same order, values filled in — nothing before it and nothing after it. Never replace the table with vertical `Field:/Value:` blocks or with prose.
 
-1. **Decision line (always first):** `Deliverable: <code|doc|ideation|design|research|spike|ops> · Lane: <executor> — Reason: <the test that applied, one line>`. For `code`, `<executor>` is `shot | organic | loop | roadmap | spike` (the line is exactly as before with the `Deliverable: code ·` prefix added); for a non-code kind, `<executor>` is the kind's skill from `_shared/mala-pata-deliverable-kind-executors.md`.
+1. **Decision line (always first):** `Deliverable: <code|doc|research|spike|ops> · Lane: <executor> — Reason: <the test that applied, one line>`. For `code`, `<executor>` is `shot | organic | loop | roadmap | spike` (the line is exactly as before with the `Deliverable: code ·` prefix added); for a non-code kind, `<executor>` is the kind's skill from `_shared/mala-pata-deliverable-kind-executors.md`.
 2. **Draft (only when routing to organic/loop)** — copy this table and fill the values. **Every cell is ONE line** — no multi-sentence cells, no `<br>`, no paragraphs; if a value needs more, compress it (the full detail belongs in the kickoff the lane writes, not here):
 
    | Field | Value | Provenance |

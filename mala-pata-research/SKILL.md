@@ -17,7 +17,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.26.0"
+  version: "1.26.1"
 ---
 
 # /mala-pata-research — raw idea shaper (pre-triage)
@@ -228,7 +228,7 @@ Then the plain-language summary **as a table** (the verdict stays the line above
 - **Left OUT / pending** — MANDATORY **only if the signal is single-unit** (goes to an organic/loop/shot cycle, NOT roadmap). One line per piece from Phase 1e that fell out of scope (already-exists / derivable / extra): `<piece> — <why it stays out> — [skill rule | judgment]`. Nothing disappears silently. If multi-unit → this block does NOT go (the roadmap covers it with `Deferrable?`). (`Proposed additions` = what the objective NEEDS and the human did not ask; `Left OUT` = what the human proposed that is being dropped — they are opposite directions, never merge them.)
 - **Doc:** `mala-pata/research/<slug>.md`
 - **Next step — DEPENDS on the verdict:**
-  - **PROCEED** → `/mala-pata-triage <slug>`, passing the draft of fields from Phase 3. **Always triage — it decides the executor by DELIVERABLE KIND (`_shared/mala-pata-deliverable-kind-executors.md`): a `code` objective routes to a lane, a `doc`/`ideation`/`design`/`research` objective routes to its NON-code executor — Mala Pata's finality is not only code. Triage also rules roadmap-or-not; your `size_signal` is a hypothesis triage validates, not a routing decision.**
+  - **PROCEED** → `/mala-pata-triage <slug>`, passing the draft of fields from Phase 3. **Always triage — it decides the executor by DELIVERABLE KIND (`_shared/mala-pata-deliverable-kind-executors.md`): a `code` objective routes to a lane, a `doc`/`research` objective routes to its NON-code executor — Mala Pata's finality is not only code (an ideation or a design is a `research`). Triage also rules roadmap-or-not; your `size_signal` is a hypothesis triage validates, not a routing decision.**
   - **SHARPEN** → answer the named questions and re-run research; do NOT route yet.
   - **RECONSIDER** → do NOT route; the decision is yours (kill, pivot, or proceed anyway accepting the risk with eyes open).
 - **Structure:** Heilmeier Catechism (DARPA) + Double Diamond (Design Council) + objective-completeness (gap analysis / MECE / ISO 25010) + spike (Cynefin / XP spike). Verdict / size-signal / Left-OUT / Spike-candidates = house method.

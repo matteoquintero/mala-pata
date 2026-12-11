@@ -8,29 +8,29 @@ its handoff, and that the radars prove completion by. A skill that reads or writ
 verbatim (consumers: `/mala-pata-triage`, `/mala-pata-research`, `/mala-pata-roadmap`,
 `/mala-pata-roadmap-radar`, `/mala-pata-domain-radar`, `/mala-pata-roadmap-orchestrate(-start)`).
 
-> **Mala Pata's finality is NOT only code.** Code is ONE kind. A research, a document, an ideation, a
-> design, an operational step — each is a valid deliverable with its own executor and its own proof. A
-> whole roadmap may contain zero code phases.
+> **Mala Pata's finality is NOT only code.** Code is ONE kind. A research, a document, an operational
+> step — each is a valid deliverable with its own executor and its own proof. A whole roadmap may
+> contain zero code phases. (An **ideation** or a **design** is NOT a kind — it is a `research` / `spike`
+> that investigates a topic and produces a finding, or a `doc` when the finished document is the
+> deliverable. A kind with no distinct executor is not a kind.)
 
-## The kinds (frozen — code | doc | ideation | design | research | spike | ops)
+## The kinds (frozen — code | doc | research | spike | ops)
 
 | Kind | What it produces | How "done" is proven | Radar provenance |
 |---|---|---|---|
 | `code` | a code change that ships through a lane | **git reality** — merge / PR / slug commit (the `Mala-Pata-Phase` trailer) | `[git]` |
-| `doc` | a DOCUMENT deliverable — a manual, report, guide, spec write-up (`.md`, rendered to `.pdf` if asked) | the **artifact file** exists where declared + a human read it | `[file]` |
-| `ideation` | DIVERGING exploration — options / concepts / directions for WHAT to do, no commitment to one | the **ideation artifact** (the options doc) + a human picked / signed off | `[file]` |
-| `design` | CONVERGING spec — the SHAPE of a thing (a UI, an architecture, a flow), decided | the **design artifact** (the design doc / spec) + a human signed off | `[file]` |
-| `research` | an INVESTIGATION producing evidence / findings that help meet an objective | the **research doc** with its findings filled (deliverable in itself) | `[finding]` |
+| `doc` | a DOCUMENT deliverable — a manual, report, guide, spec, design write-up (`.md`, rendered to `.pdf` if asked) | the **artifact file** exists where declared + a human read it | `[file]` |
+| `research` | an INVESTIGATION producing evidence / findings that help meet an objective (an ideation / a design exploration is this) | the **research doc** with its findings filled (deliverable in itself) | `[finding]` |
 | `spike` | a read-only PROBE of a BROAD unknown (`/mala-pata-research --spike`); it RE-ENTERS triage and BLOCKS its dependents until the finding lands | a **finding** doc with a filled `## Finding`, RE-ENTERED via `/mala-pata-triage` | `[finding]` |
 | `ops` | an operational step with no code diff (provision, deploy, config, a manual env action) | **human attestation** — `Verify:` (URL / command / health) · `Status:` pending\|done · `Evidence:`; git cannot see it | `[attested]` |
 
 ## The rule
 
 1. **Kind is orthogonal to route.** A `code` phase may be a `shot`, `organic` or `loop`; a `research`
-   or `spike` phase runs as research, not a lane; a `doc` / `ideation` / `design` phase runs as its
-   authoring executor; an `ops` phase has no lane at all. Never conflate the kind column with the route.
-2. **The kind decides how completion is read.** A radar proves a `code` phase from git; a `doc` /
-   `ideation` / `design` phase from its **artifact file + human sign-off** (`[file]`); a `research` /
+   or `spike` phase runs as research, not a lane; a `doc` phase runs as its authoring executor; an
+   `ops` phase has no lane at all. Never conflate the kind column with the route.
+2. **The kind decides how completion is read.** A radar proves a `code` phase from git; a `doc`
+   phase from its **artifact file + human sign-off** (`[file]`); a `research` /
    `spike` phase from the **finding doc** (`[finding]`); an `ops` phase from the human `Verify/Status/
    Evidence` block (`[attested]`). Reading any NON-`code` kind as "no git evidence → pending" is a
    defect — only `code` is proven by git.

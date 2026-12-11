@@ -17,7 +17,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "2.24.2"
+  version: "2.25.0"
 ---
 
 # /mala-pata-roadmap — large objective → DAG of unit-sized phases (organic or loop)
@@ -199,7 +199,8 @@ Produce the phase graph with these rules (all of them, none optional):
 
 ### Spike phases and tracer bullets
 
-- **`Kind: spike`** is a phase type alongside `code` / `ops`, with tentative route `spike`. It runs as `/mala-pata-research --spike "<question>"` (read-only, scope-boxed by an exit criterion), produces a finding, and **blocks its dependents**: the implementation phase(s) it unlocks list it in `Depends on`. A spike phase is not a lane that ships; its re-entry is `/mala-pata-triage` on the finding.
+- **A phase's `Kind` is ANY of the 7 deliverable kinds** (`_shared/mala-pata-phase-kind.md`): `code` (default) · `doc` / `ideation` / `design` · `research` · `spike` · `ops`. A roadmap MAY be 100% NON-code (e.g. a research/doc/ideation roadmap — Mala Pata's finality is not only code); each phase routes to its kind's executor (`_shared/mala-pata-deliverable-kind-executors.md`), not necessarily a code lane. Non-`code` phases are proven by their provenance (`[file]` / `[finding]` / `[attested]`), never git.
+- **`Kind: spike`** is a phase type alongside the other kinds, with tentative route `spike`. It runs as `/mala-pata-research --spike "<question>"` (read-only, scope-boxed by an exit criterion), produces a finding, and **blocks its dependents**: the implementation phase(s) it unlocks list it in `Depends on`. A spike phase is not a lane that ships; its re-entry is `/mala-pata-triage` on the finding.
 - **A phase whose APPROACH is unknown is SPLIT into `spike → implementation phase(s)`** instead of being forced to `loop`. The loop-count minimization rule above keeps working (the spike is not a loop).
 - **If the broad unknown affects the WHOLE objective** (not one phase), do NOT write a DAG on an unknown approach: **bounce to `/mala-pata-research --spike`** (mirror of Hard rule #2's bounce to triage), say in one line what is unknown, and stop.
 - **Tracer bullet / walking skeleton** is a slicing tactic, NOT a spike: a kept, thin PRODUCTION slice for when the approach is CHOSEN but integration is unproven. Place it FIRST in the DAG as an ordinary organic/loop phase.

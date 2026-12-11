@@ -5,7 +5,7 @@ description: Single front-door of mala-pata. Trigger — any change request, BEF
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.19.1"
+  version: "1.20.0"
 ---
 
 # /mala-pata-triage — Entry router (decides, does not execute)
@@ -15,7 +15,7 @@ User request: **input delivered by the CLI**
 Your only job is to **read the request and decide the lane**, then **answer which skill to run**. You do not generate kickoffs, you do not write files, you do not touch code. You are the gate — the strict format IS the router — separated from the three lanes that consume it.
 
 > **You execute NOTHING.** Do NOT create a worktree, do NOT write a kickoff, do NOT run phases of any cycle.
-> The result is ALWAYS one of these: (a) a direct read-only answer, (b) "→ run `/mala-pata-shot`" (trivial, understood change), (c) "→ run `/mala-pata-organic`" with the field draft, (d) "→ run `/mala-pata-loop`", (e) "→ run `/mala-pata-roadmap`", (e2) "→ run `/mala-pata-research --spike`" (approach unknown), or (f) `vague work ` asking for the minimum.
+> The result is ALWAYS one of these: (a) a direct read-only answer (pure Q&A, no artifact); (b) a CODE route — "→ run `/mala-pata-shot`" (trivial), "→ run `/mala-pata-organic`" / "→ run `/mala-pata-loop`" (with the draft), "→ run `/mala-pata-roadmap`", or "→ run `/mala-pata-research --spike`" (approach unknown); (c) a NON-CODE route — the deliverable kind's executor from `_shared/mala-pata-deliverable-kind-executors.md` (e.g. doc → `/mala-pata-runbook`, research → `/mala-pata-research`); or (f) `vague work ` asking for the minimum.
 
 > **Triage does not dispatch `sdd-*` agents.** It is a pure decision skill — the gentle-ai `PreToolUse:Agent` preflight does not apply here, just as it does not apply to `/mala-pata-organic`.
 > **The lanes remain directly invokable** if the human already knows which one it is (`/mala-pata-shot`, `/mala-pata-organic`, `/mala-pata-loop`, `/mala-pata-roadmap`). Triage is the recommended entry when you do NOT know where it goes — not a mandatory step.
@@ -26,11 +26,11 @@ This skill does not orchestrate hard tools: it only decides the lane. It has no 
 
 ## Phase 0 — Authorize (read-only guard)
 
-Is the request a **CHANGE**? Investigation, explanation, review, audit or comparison are **read-only** — there is no lane to decide, answer directly from your own knowledge/exploration and done (it is not a mala-pata lane).
+Is the request to PRODUCE a DELIVERABLE? A deliverable may be CODE or NON-code — a document, an ideation, a design, a research / finding, or an operational step (`_shared/mala-pata-deliverable-kind-executors.md`). Each is a routable request. Only PURE Q&A — investigation, explanation, review, audit or comparison that you answer from your own knowledge or a read, producing NO artifact — is **read-only**: answer directly and done (not a mala-pata lane).
 
-Only if there is real intent to change code do you continue to the gate.
+If there is intent to produce a deliverable (code OR non-code), continue — Phase 0.7 detects the kind.
 
-Ambiguity about whether it is a change → 1 specific question, you stop and wait.
+Ambiguity about whether it is a deliverable at all → 1 specific question, you stop and wait.
 
 ## Phase 0.5 — Read the research (ALL of it — one slug or several), synthesize, do NOT swallow
 
@@ -40,6 +40,16 @@ If the input resolves to research docs that `/mala-pata-research` handed off, `R
 - **Synthesize, do NOT pick the latest and drop the rest.** Reconcile all of them into ONE draft: later evidence supersedes earlier on a direct conflict (NAME what it corrected — e.g. a value re-grounded in the authoritative source over a first pass that had inferred it), and the findings/sources UNION (no search is thrown away — the accumulated evidence is the asset). The draft's What/Why/DoD reflect the ACCUMULATED research, not the last file read. Carry an inference AS an inference — if a doc marked something `[inferred]` or OPEN (e.g. "e2e not proven"), it stays OPEN in the draft, never upgraded to a settled DoD.
 
 If the arg is a roadmap phase slug (invoked for a roadmap phase), remember it: it travels in the draft as `change_name` (see Phase 2). When triage is invoked free-standing (plain request text), there is no slug — omit `change_name`.
+
+## Phase 0.7 — Deliverable kind (code is the DEFAULT; a non-code kind routes to its executor)
+
+Mala Pata's finality is NOT only code. Before the form gate, detect the request's **deliverable kind** — apply `_shared/mala-pata-deliverable-kind-executors.md` verbatim (its detection cues + executor map; the kinds are frozen in `_shared/mala-pata-phase-kind.md`: `code | doc | ideation | design | research | spike | ops`). Code is the DEFAULT: a request with no non-code signal is `code`.
+
+- **`code`** → continue to Phase 1; the form gate AND the lane decision below are UNCHANGED (nothing changes for a code deliverable).
+- **`doc` / `ideation` / `design` / `research` / `spike` / `ops`** → the route is that kind's EXECUTOR from the map, NOT shot/organic/loop. The What/DoD form gate still applies (as the deliverable's objective), but you answer `→ run <executor>` for the kind (e.g. `doc → /mala-pata-runbook`, `research → /mala-pata-research`, `spike → /mala-pata-research --spike`, `ops → attested, no skill`). A multi-unit non-code objective is still a **roadmap** (Phase 2) whose phases carry their own kinds — a roadmap may be 100% non-code.
+- **On a kind tie** (could be code or a doc, etc.) → ask ONE question, stop, wait. NEVER guess a non-code route over the code default without a signal; NEVER dead-end a non-code deliverable as "read-only".
+
+Triage still EXECUTES NOTHING — it answers WHICH executor to run, same as for a lane.
 
 ## Phase 1 — Form gate (quick diagnosis, not an interview)
 
@@ -95,7 +105,7 @@ If the project has no captured standard yet, say so in one line and continue (th
 
 Apply `_shared/mala-pata-output-contract.md`: reason through the gate INTERNALLY (never as emitted text); emit ONLY the shape below — same lines, same columns, same order, values filled in — nothing before it and nothing after it. Never replace the table with vertical `Field:/Value:` blocks or with prose.
 
-1. **Decision line (always first):** `Lane: <shot | organic | loop | roadmap | spike> — Reason: <the test that applied, one line>`.
+1. **Decision line (always first):** `Deliverable: <code|doc|ideation|design|research|spike|ops> · Lane: <executor> — Reason: <the test that applied, one line>`. For `code`, `<executor>` is `shot | organic | loop | roadmap | spike` (the line is exactly as before with the `Deliverable: code ·` prefix added); for a non-code kind, `<executor>` is the kind's skill from `_shared/mala-pata-deliverable-kind-executors.md`.
 2. **Draft (only when routing to organic/loop)** — copy this table and fill the values. **Every cell is ONE line** — no multi-sentence cells, no `<br>`, no paragraphs; if a value needs more, compress it (the full detail belongs in the kickoff the lane writes, not here):
 
    | Field | Value | Provenance |

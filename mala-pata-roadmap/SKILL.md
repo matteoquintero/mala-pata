@@ -17,7 +17,7 @@ description: >
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "2.25.1"
+  version: "2.26.0"
 ---
 
 # /mala-pata-roadmap — large objective → DAG of unit-sized phases (organic or loop)
@@ -277,7 +277,7 @@ The human signs off on what stays inside (incl. extra-proposals), what is deferr
 
 If the objective is enormous (several large dimensions), explicitly offer the scope decision: **(a)** a multi-dimension roadmap (all), or **(b)** narrow this roadmap to one/some dimensions and the rest in separate roadmaps. The human chooses the scope; you do not decide it alone.
 
-Then present the DAG (phases, **tentative routes** organic/loop/shot, dependencies, order) **as the real `## DAG of phases` table — one line per cell, each phase ONE ROW; NEVER the banned per-phase `#: N` stacked block** (see that section's rule). The order line carries `Suggested order`, `Parallelizable: {…}`, and `Deferred: {…}` (the `Deferrable? = yes` phases, read from the column — do not recompute).
+Then present the DAG as the real `## DAG of phases` table — the **COMPACT 4-column shape** `| # | Phase | Kind / Tentative route | Depends on / Deferrable? |`, one line per cell, each phase ONE ROW; **`slug` and the one-line vertical slice go to `## Phases in detail`, never into this table**, and **NEVER the banned per-phase `#: N` stacked block** (the old 8-wide table overflowed the terminal and got unrolled into that block — see that section's rule). The order line carries `Suggested order`, `Parallelizable: {…}`, and `Deferred: {…}` (the `Deferrable? = yes` phases, read from the column — do not recompute).
 
 **Split decisions** (optional — include ONLY when non-obvious cuts were made; omit the whole block when every cut was obvious): one row per non-obvious split, showing which payoff of the 3-payoff rule (Step 4) it earns, plus any rejected over-decomposition so the human sees what was deliberately NOT split.
 
@@ -291,7 +291,7 @@ Then **wait for OK before writing the `.md`**. Options: **Approve** (write the r
 
 > **Canonical structural-labels rule — single source of truth.** Apply `_shared/mala-pata-structural-labels.md` verbatim; it supersedes any restatement in this skill. Do not paraphrase or re-derive it.
 
-**Emit every structural label verbatim in English** — in BOTH this Step-5 gate presentation and the written `.md` (the coverage table has ONE shape in both places: `Axis (desired state)` · `Status` · `Phases / reason`; Status tokens `covered` · `extra-proposal` · `deferred` · `→ Level 2`; the DAG table also carries `#` and `Vertical slice (one line)`): section headers (`Objective coverage`, `Loop justification`, `Split decisions`, `Level 2 — broad domain not covered`, `Large objective`, `Architecture / seams`, `Context and research`, `DAG of phases`, `Phases in detail`), the decision-block labels (`Core vs complete`, `Magnitude of the problem`, `Cheapest workaround`, `Loops`), the order line labels (`Suggested order`, `Parallelizable`, `Deferred`), and the table columns (`Phase`, `slug`, `Kind`, `Tentative route`, `Depends on`, `Deferrable?`, `Verify`, `Status`, `Evidence`, `Candidate cut`, `Payoff`, `Verdict`). Parallelism in the order line uses `//` (e.g. `2 // 3`), not a Unicode symbol. Only the values and content follow the user's language; the labels are never localized.
+**Emit every structural label verbatim in English** — in BOTH this Step-5 gate presentation and the written `.md` (the coverage table has ONE shape in both places: `Axis (desired state)` · `Status` · `Phases / reason`; Status tokens `covered` · `extra-proposal` · `deferred` · `→ Level 2`; the DAG table carries ONLY the compact columns `#` · `Phase` · `Kind / Tentative route` · `Depends on / Deferrable?` — `slug` and `Vertical slice (one line)` live in `## Phases in detail`, never in the DAG table): section headers (`Objective coverage`, `Loop justification`, `Split decisions`, `Level 2 — broad domain not covered`, `Large objective`, `Architecture / seams`, `Context and research`, `DAG of phases`, `Phases in detail`), the decision-block labels (`Core vs complete`, `Magnitude of the problem`, `Cheapest workaround`, `Loops`), the order line labels (`Suggested order`, `Parallelizable`, `Deferred`), and the table columns (`Phase`, `slug`, `Kind`, `Tentative route`, `Depends on`, `Deferrable?`, `Verify`, `Status`, `Evidence`, `Candidate cut`, `Payoff`, `Verdict`). Parallelism in the order line uses `//` (e.g. `2 // 3`), not a Unicode symbol. Only the values and content follow the user's language; the labels are never localized.
 
 ## Step 6 — Where to save + write the roadmap
 
@@ -331,14 +331,14 @@ phases_total: <N>
 
 ## DAG of phases
 
-Render THIS exact shape — a REAL pipe table, NEVER fenced; **one line per cell**; **each phase is ONE ROW**. The per-phase `#: N` block with stacked `Phase:` / `slug:` / `Kind:` / `Tentative route:` / `Depends on:` / `Deferrable?:` / `Vertical slice:` labels (one label per line, phases split by `---` rules) is the **BANNED prose shape — it is exactly the error this replaces.** The `Vertical slice` cell is a ONE-LINE summary; if it does not fit one line, **compress it to one line and move the long detail to that phase's block in `## Phases in detail` BELOW** (keyed by the phase `#`/slug — that section is where the long per-phase detail belongs). NEVER expand a cell into a stacked block, NEVER emit a phase as anything but a table row.
+Render THIS exact shape — a REAL pipe table, NEVER fenced; **one line per cell**; **each phase is ONE ROW**. It is a **COMPACT 4-column overview** on purpose: it stays narrow so it never overflows the terminal and never gets unrolled. **`slug` and the one-line vertical slice do NOT belong in this table — they live in `## Phases in detail` BELOW** (keyed by the phase `#`/slug), which is the canonical per-phase source `mala-pata-roadmap-radar`/`-orchestrate` read. The per-phase `#: N` block with stacked `Phase:` / `slug:` / `Kind:` / `Tentative route:` / `Depends on:` / `Deferrable?:` labels (one label per line, phases split by `---` rules) is the **BANNED prose shape — it is exactly the error this replaces** (an 8-wide table overflowed the terminal and got unrolled into this stacked block). NEVER expand a cell into a stacked block, NEVER emit a phase as anything but a table row, and NEVER widen the table back by adding columns — compress instead.
 
-| # | Phase | slug | Kind | Tentative route | Depends on | Deferrable? | Vertical slice (one line) |
-|---|-------|------|------|-----------------|-----------|-------------|----------------------------|
-| 1 | <name> | <stable-kebab> | code | loop:STANDARD | — | no (core) | <what it delivers end-to-end> |
-| 2 | <name> | <stable-kebab> | code | organic | 1 | yes | ... |
-| 4 | <name> | <stable-kebab> | ops | — | — | yes | <external infra: hosting env / database / third-party platform setup> |
-| 3 | <name> | <stable-kebab> | code | loop:LITE | 1 | yes | ... |
+| # | Phase | Kind / Tentative route | Depends on / Deferrable? |
+|---|-------|------------------------|---------------------------|
+| 1 | <name> | code / loop:STANDARD | — / no (core) |
+| 2 | <name> | code / organic | 1 / yes |
+| 4 | <name> | ops / — | — / yes |
+| 3 | <name> | code / loop:LITE | 1 / yes |
 
 > **Tentative route = forecast.** On execution, each phase is passed through `/mala-pata-triage`, which
 > re-decides shot/organic/loop with the information of the moment (see Step 4-bis). Previous phases may change
@@ -371,6 +371,7 @@ Suggested order (topological): 1 → (2 // 3) → …   ·   Parallelizable: {2,
 ## Phases in detail
 
 ### Phase 1 — <name>
+- **Vertical slice (one line)**: <what it delivers end-to-end — the compact one-line summary; this is where it lives now, NOT in the DAG table>
 - **Tentative route**: loop:STANDARD  ·  **Depends on**: —  ·  **Deferrable?**: no (core) | yes
 - **Deferrable?**: `no` = core, it has to be done for the value to exist; `yes` = can be done later without breaking the core. It is a business PRIORITY axis, distinct from "Depends on" (which is technical). The gate (Step 5) reads this mark for core-vs-complete.
 - **Kind**: `code` (git-tracked; the radar derives state from the commit trailer) | `ops` (external infra/manual — hosting/database/repo-platform settings/paperwork — **no git artifact**) | `spike` (a read-only probe of an unknown approach, tentative route `spike`, run via `/mala-pata-research --spike`; its output is a research finding, not a code commit — state is read from the finding doc, and its dependents stay blocked until it lands).

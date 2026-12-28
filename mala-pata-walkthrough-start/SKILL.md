@@ -5,7 +5,7 @@ description: RUNS a QA walkthrough that /mala-pata-walkthrough wrote — execute
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.6.4"
+  version: "1.7.0"
 ---
 
 # /mala-pata-walkthrough-start — run a walkthrough in the browser, leave evidence
@@ -16,7 +16,7 @@ Your job: **execute** the QA walkthrough that `/mala-pata-walkthrough` described
 
 > **Verdict by assertions, evidence by screenshots.** Pass/fail comes from **web-first / ARIA assertions** on each `Then` (visible text, role, URL, title) — NEVER from "looking at the screenshot and deciding it looks right" (that is the failure mode that returns plausible-but-wrong with no error). The screenshot + trace are the **human record**, not the judge.
 > **Delicacy decides who runs it.** You read the walkthrough's `smoke_delicacy` and act on it (Phase 1). You are not the one who decides a flow is too risky to touch — the level is; and for anything delicate, the human runs it.
-> **Evidence lives in the repo, never in /tmp.** Per-phase screenshots + the Playwright trace go to `mala-pata/walkthroughs/<slug>/evidence/` (write-only; the human commits). Leaving evidence in a scratchpad temp dir is forbidden — it is impossible to find later.
+> **Evidence lives in the repo, never in /tmp.** Per-phase screenshots + the Playwright trace go to `mala-pata/walkthroughs/<slug>/evidence/` (**gitignored-local — never committed**; a binary record the human reviews on disk, per `_shared/mala-pata-evidence-persist.md`). Leaving evidence in a scratchpad temp dir is forbidden — it is impossible to find later.
 
 ## Requirements (orchestrate, do not reinvent)
 
@@ -102,7 +102,7 @@ The agent's run is the evidence, not the acceptance. Present the verdict + evide
 
 - Does NOT decide a pass from a screenshot — only from assertions + the console/network gate.
 - Does NOT run against prod, nor the sensitive steps of a `delicacy: high` walkthrough.
-- Does NOT leave evidence in a temp/scratchpad dir — always `<ABS-worktree>/mala-pata/walkthroughs/<slug>/evidence/`. (In a CYCLE this writes to the worktree; the smoke gate then MOVES it to the durable main-repo path before cleanup per `_shared/mala-pata-evidence-persist.md` — a standalone run leaves it in the worktree for the human to review/commit.)
+- Does NOT leave evidence in a temp/scratchpad dir — always `<ABS-worktree>/mala-pata/walkthroughs/<slug>/evidence/`. (In a CYCLE this writes to the worktree; the smoke gate then MOVES it to the durable main-repo path before cleanup per `_shared/mala-pata-evidence-persist.md` — a standalone run leaves it in the worktree for the human to review — gitignored, not committed.)
 - Does NOT report the evidence folder or trace by a repo-relative path — always absolute, with the copy-paste `<opener>` line (resolved for the platform).
 - Does NOT fake a run when Playwright MCP is missing — it hands the walkthrough to the human.
 - Does NOT flip `qa_done`, does NOT commit, does NOT write app code.

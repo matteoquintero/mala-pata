@@ -5,7 +5,7 @@ description: RUNS a QA walkthrough that /mala-pata-walkthrough wrote — execute
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.6.3"
+  version: "1.6.4"
 ---
 
 # /mala-pata-walkthrough-start — run a walkthrough in the browser, leave evidence
@@ -102,7 +102,7 @@ The agent's run is the evidence, not the acceptance. Present the verdict + evide
 
 - Does NOT decide a pass from a screenshot — only from assertions + the console/network gate.
 - Does NOT run against prod, nor the sensitive steps of a `delicacy: high` walkthrough.
-- Does NOT leave evidence in a temp/scratchpad dir — always `<ABS-worktree>/mala-pata/walkthroughs/<slug>/evidence/`.
+- Does NOT leave evidence in a temp/scratchpad dir — always `<ABS-worktree>/mala-pata/walkthroughs/<slug>/evidence/`. (In a CYCLE this writes to the worktree; the smoke gate then MOVES it to the durable main-repo path before cleanup per `_shared/mala-pata-evidence-persist.md` — a standalone run leaves it in the worktree for the human to review/commit.)
 - Does NOT report the evidence folder or trace by a repo-relative path — always absolute, with the copy-paste `<opener>` line (resolved for the platform).
 - Does NOT fake a run when Playwright MCP is missing — it hands the walkthrough to the human.
 - Does NOT flip `qa_done`, does NOT commit, does NOT write app code.

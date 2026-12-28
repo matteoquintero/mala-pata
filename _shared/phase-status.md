@@ -26,7 +26,7 @@ As the **LAST action** before the tab stops — at the PR-ready stop (orchestrat
   "smoke": "pass | fail | needs-human | n/a",
   "rdd": "passive | granted | under_budget | declined | consent-pending | n/a",
   "ci": "green | red | none | pending",
-  "evidence": "<ABS path to the evidence folder, or n/a>",
+  "evidence": "<ABS path to the DURABLE evidence folder (post-move, `<ABS-repo>/mala-pata/walkthroughs/<slug>/evidence/` per _shared/mala-pata-evidence-persist.md — NOT the worktree path, which dies at cleanup), or n/a>",
   "handoff": "<the 'For the orchestrator' notes: DB fork, merge-conflict warning, flaky test, etc. — verbatim, the same content the close prints>",
   "parked_decisions": [{"question": "<what was asked>", "options": "<the choices>", "default": "<safe default taken, or \"blocked\" when none>", "blocks": "<what it holds up>"}],
   "finished_at": "<ISO 8601 local time with offset>"

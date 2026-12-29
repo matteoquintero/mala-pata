@@ -5,7 +5,7 @@ description: Runs the ODD (Organic Driven Development) CYCLE from the kickoff th
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.29.0"
+  version: "1.30.0"
 ---
 
 # /mala-pata-organic-start — Runs the ODD CYCLE from a kickoff file
@@ -72,6 +72,27 @@ Check: `command -v <tool>` (CLI) or `claude mcp list` (MCP, e.g. serena). If a m
 Explore the code and requirements **proportionally to the request** before writing a line. The kickoff carries a `Where (optional hint)` — it may be empty or just a hint; **this step is what confirms or completes it**, never a prior precondition. Record the files/modules touched: they go in the feature-doc (Step 5) if the work is substantial, or stay in the closing summary if it is small.
 
 Optional research only for a **named uncertainty**; 1 question to the human only for a **real product decision** (then stop and wait); at most **one** read-only assumption-challenge for a high-impact premise. Do not invent scope beyond the What/Done/Decisions the kickoff already carries — those already passed the gate in `/mala-pata-organic`.
+
+## Step 3.5 — Entry gate + start table (standard-gate — BEFORE implementing)
+
+Explore has revealed the real surface; now run the **blocking entry gate** per `_shared/mala-pata-standard-gate.md`, then print the START status table — the DoR twin of the Step 8 close table. It records readiness + the gate verdict and NEVER re-runs exit/DoD checks (those are the close's job).
+
+1. **Standard gate.** Does this change touch a visual/interaction-layout surface a captured standard governs (resolve under `mala-pata/standards/`, `approved` only)? Emit ONE verdict:
+   - `grounded` — an `approved` standard covers it → conform the work to it, proceed.
+   - `missing` — a convention surface with NO `approved` standard → **STOP** and offer the human exactly {create now via `/mala-pata-standards` | freeze a cube via `/mala-pata-icebox` at slug `standards-gaps`, domain = the kickoff `domain`}. Never auto-create, never silently skip. After the choice, proceed with the gap tracked (unless the human defers the work itself).
+   - `n/a` — no governed surface (pure logic/data/ops) → record `n/a — no standard applies`, proceed.
+2. **Open doubts (DoD-5).** If the kickoff/triage draft left any field flagged `open:` (a doubt triage did not resolve), surface at least ONE in-lane question for it now and WAIT, before implementing.
+3. **Print the START table** (labels verbatim English; values follow the conversation language):
+
+   | DoR item | State | Detail |
+   |---|---|---|
+   | What | ✓ | <objective, one line> |
+   | DoD | ✓ | Given <state>, When <action>, Then <result> |
+   | Decisions | ✓ | <resolved approach> |
+   | Standard gate | <grounded / missing→created / missing→iceboxed / n/a> | standard-gate: <verdict> · <ref / cube / —> |
+   | Open doubts | none / asked | <the in-lane question asked, or none> |
+
+   **Frozen start labels** — columns `DoR item` · `State` · `Detail`; rows exactly `What` · `DoD` · `Decisions` · `Standard gate` · `Open doubts`. An orchestrated run also writes the gate verdict to the phase-status marker (`_shared/mala-pata-phase-status.md`, `gate` field).
 
 ## Step 4 — Classify (ODD 4)
 

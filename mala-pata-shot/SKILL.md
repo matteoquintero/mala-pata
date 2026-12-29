@@ -5,7 +5,7 @@ description: MINIMUM lane of ODD — the "direct inline" of ODD with no worktree
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.14.2"
+  version: "1.15.0"
 ---
 
 # /mala-pata-shot — ODD in a single pass, no worktree
@@ -51,6 +51,17 @@ Check: `command -v <tool>` (CLI) or `claude mcp list` (MCP, e.g. serena). If a m
 1. **Authorize (ODD step 1).** Does the request authorize a change? Investigation/explanation/review/comparison = read-only → answer directly, touching nothing. Only if it authorizes a change, you continue.
 2. **Safe branch (no worktree) — Rule #2/#3.** `git -C <ABS-repo> rev-parse --abbrev-ref HEAD`. If it is `main`/`development` → `git -C <ABS-repo> switch -c <type>/<slug>` (branch-first) and confirm the type in one line. If you are already on a feature → stay there. No worktree is created.
 3. **Understand (1-3 files).** Locate what must be touched (codegraph/serena, or grep/Read as fallback). **If you need 4+ files, or a design decision appears, or the blast radius grows → STOP** (Rule #1): it is not shot, bounce to `/mala-pata-organic`.
+3.5. **Entry gate + start table (standard-gate — BEFORE editing).** Run the blocking entry gate per `_shared/mala-pata-standard-gate.md` (the DoR twin of the Step 6 close table). **Gate**: does this change touch a visual/interaction-layout surface a captured standard governs? → `grounded` (an `approved` standard covers it → conform), `missing` (a convention surface with NO `approved` standard → **STOP**, offer {create via `/mala-pata-standards` | freeze a cube via `/mala-pata-icebox` at slug `standards-gaps`}, never auto-create/skip, then proceed), or `n/a` (no governed surface → proceed). For shot it is usually `n/a`/`grounded` — a `missing` VISUAL convention means new UI, which is NOT a shot (Rule #1 → bounce to organic). **Open doubts (DoD-5)**: if the triage draft left a field flagged `open:`, ask ONE in-lane question and WAIT before editing. Then print the START table (labels verbatim English):
+
+   | DoR item | State | Detail |
+   |---|---|---|
+   | What | ✓ | <objective, one line> |
+   | DoD | ✓ | Given <state>, When <action>, Then <result> |
+   | Decisions | ✓ | <resolved approach> |
+   | Standard gate | <grounded / missing→created / missing→iceboxed / n/a> | standard-gate: <verdict> · <ref / cube / —> |
+   | Open doubts | none / asked | <question asked, or none> |
+
+   **Frozen start labels** — columns `DoR item` · `State` · `Detail`; rows exactly `What` · `DoD` · `Decisions` · `Standard gate` · `Open doubts`. Values follow the conversation language.
 4. **Edit + checks.** **Bug entry check**: when triage hands `kind: bug`, apply `_shared/mala-pata-bug-entry-check.md` before the first code write (defer to it; do not restate). **`execution_strategy` does NOT apply to shot** — shot is a trivial 1-3 file change with no ceremony; a visual change that needs `interface-first` is an `organic`, not a shot (bounce per Rule #1). Apply the change with the **project's TDD mode**: if strict TDD is on, Red → Green → Refactor; otherwise, targeted functional checks. Run the **check that proves this change** (not the whole suite, unless it is cheap). Never consider it done without seeing the check green. **Test-DB isolation guard (sibling of seed's test-DB-never-prod) — before running ANY test suite:** verify the test settings' DB is ISOLATED from dev and prod (a NAME and host distinct from every real DB) AND that the anti-recreation protection is in place (`--reuse-db` for pytest-django, or the stack's equivalent). If the test DB NAME/host COLLIDES with a real DB, or the suite would run WITHOUT that protection (e.g. a `-o addopts=...` that clobbers `--reuse-db`) → **STOP, do NOT run** — the runner can DROP and recreate the DB and destroy real data. Never let it recreate a real database.
 5. **Work-unit commit.** `git -C <ABS-repo>` with explicit pathspec and a Conventional Commit **ending with these git trailers** (blank line, then each on its OWN line): `Mala-Pata-Phase: <change-name>`, `Mala-Pata-Domain: <domain>`, `Mala-Pata-Roadmap: none`, `Mala-Pata-Lane: shot` — so `mala-pata-roadmap-radar` matches by phase and `mala-pata-domain-radar` finds this shot **by domain** and types it as a shot via `Mala-Pata-Lane` (a shot leaves no `.md`; the commit is its only record — take `<domain>` from the triage context, ask if unknown). **Research carry-over**: if triage handed a `research: <slug>` (shot came from `/mala-pata-research`), include `mala-pata/research/<slug>.md` in this commit's pathspec (`git -C <ABS-repo> add <files-changed> mala-pata/research/<slug>.md`) so the research doc rides in the same feature-branch commit and lands in the PR — it is already in place (shot has no worktree, nothing to move), shot only commits it instead of leaving it loose on base. If **RDD is on**, after the commit run `gentle-ai review assess --cwd <ABS-repo> --base-ref HEAD~1 --committed-only --json` — scope it to THIS commit; a bare assess (no `--base-ref`) mis-bases to `main`, which on an umbrella/integration branch makes the candidate the whole branch (apply `_shared/mala-pata-rdd-base-ref.md`). Follow the native plan (for a trivial change it almost always yields passive). The full RDD detail lives in the CLAUDE.md ODD protocol — do not reimplement it.
 

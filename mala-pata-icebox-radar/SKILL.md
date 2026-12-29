@@ -5,7 +5,7 @@ description: READ-ONLY status of an ICEBOX — how many of its cubes are still f
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "0.2.2"
+  version: "0.3.0"
 ---
 
 # /mala-pata-icebox-radar — status of an icebox against git (fixed format)
@@ -13,6 +13,8 @@ metadata:
 Input: **the one delivered by the CLI** — an **icebox slug** (resolves to `mala-pata/icebox/<slug>.md`) or the path to the file.
 
 Your job: show, in a **fixed format that is always the same**, how an icebox is going — cube by cube — deriving each `done` **live against git**. It is to the icebox what `/mala-pata-roadmap-radar` is to a roadmap, with one simplification: cubes are an **independent pool** (no dependencies), so there is no `blocked` state and no parallel-wave DAG.
+
+> **Standards-gap home (reuse — no new mechanism).** The standard-gate (`_shared/mala-pata-standard-gate.md`) freezes a `missing` standard into a FIXED icebox at slug **`standards-gaps`** (domain = the project's domain). It is an ordinary icebox: run `/mala-pata-icebox-radar standards-gaps` to surface the parked standard gaps so they do not rot. The standard-gate reserves the slug; this radar reads it like any other icebox — no special handling.
 
 > **This is not `/mala-pata-roadmap-radar`.** That one reads a roadmap's phases; this one reads an icebox's cubes. Both derive `done` from git, never from a checkbox.
 

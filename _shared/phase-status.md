@@ -24,6 +24,7 @@ As the **LAST action** before the tab stops — at the PR-ready stop (orchestrat
   "head_sha": "<short sha of the branch tip>",
   "pushed": true,
   "smoke": "pass | fail | needs-human | n/a",
+  "gate": "grounded | missing-created | missing-iceboxed | n/a",
   "rdd": "passive | granted | under_budget | declined | consent-pending | n/a",
   "ci": "green | red | none | pending",
   "evidence": "<ABS path to the DURABLE evidence folder (post-move, `<ABS-repo>/mala-pata/walkthroughs/<slug>/evidence/` per _shared/mala-pata-evidence-persist.md — NOT the worktree path, which dies at cleanup), or n/a>",
@@ -38,8 +39,10 @@ As the **LAST action** before the tab stops — at the PR-ready stop (orchestrat
 - **parked** — stopped on a gate that is not PR-ready (red verify/CI, smoke fail/needs-human, open decision, RDD consent pending/declined, triage upgraded to loop). `reason` says which. NOT merged.
 - **failed** — the cycle could not complete. `reason` says why.
 
+`gate` (per `_shared/mala-pata-standard-gate.md`): the standards entry-gate verdict the lane recorded at its START — `grounded`, `missing-created` (standard captured now), `missing-iceboxed` (gap frozen to the `standards-gaps` icebox), or `n/a` (no governed surface). It is **informational** at the central merge gate — the gate already resolved in-tab and never blocks the merge; a `missing-iceboxed` tells the orchestrator a standard gap was parked.
+
 `parked_decisions[]` (per `_shared/mala-pata-unattended-policy.md`): a run that hit a human gate while `RUN-MODE: unattended` PARKS it here instead of blocking — the orchestrator surfaces the queue once at the end. A non-orchestrated unattended run writes the mirror file `mala-pata/parked-decisions/<change>.md` instead. A consent/destructive decision parks with `default: blocked` (never a silent default).
 
 ## Orchestrator side
 
-The orchestrate-start, in its WAIT step, polls each phase's marker at `<ABS-worktree>/mala-pata/.phase-status.json` (bounded cadence, never busy-loop) instead of only inferring from git. A present marker = the tab finished; its `status` + `handoff` drive the merge gate directly (no need for the human to relay the "For the orchestrator" notes). Corroborate `pr-ready` against git (pushed tip + clean) before merging. When every wave phase has a terminal marker (pr-ready/parked/failed), run the central delivery. Report to the human each time a marker lands: `phase <x> <status> · <n>/<total>`.
+The orchestrate-start, in its WAIT step, polls each phase's marker at `<ABS-worktree>/mala-pata/.phase-status.json` (bounded cadence, never busy-loop) instead of only inferring from git. A present marker = the tab finished; its `status` + `handoff` drive the merge gate directly (no need for the human to relay the "For the orchestrator" notes), and its `gate` verdict is surfaced in the merge-gate table (informational). Corroborate `pr-ready` against git (pushed tip + clean) before merging. When every wave phase has a terminal marker (pr-ready/parked/failed), run the central delivery. Report to the human each time a marker lands: `phase <x> <status> · <n>/<total>`.

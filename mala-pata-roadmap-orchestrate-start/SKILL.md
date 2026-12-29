@@ -5,7 +5,7 @@ description: Executes a ROADMAP as a done-aware, route-aware hybrid-by-waves del
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.9.0"
+  version: "1.10.0"
 ---
 
 # /mala-pata-roadmap-orchestrate-start — Run a ROADMAP in WAVES (route-aware launch + central delivery)
@@ -106,6 +106,7 @@ You do NOT answer in-tab gates and you do NOT follow the cycles. You **observe**
 **Merge gate.** Present ONE table of the wave's PR-ready phases, with each one's smoke verdict and RDD outcome **collected from the branch's own evidence**:
 - **Smoke verdict**: `mala-pata/walkthroughs/<slug>/evidence/` on the branch (via `git show`, never by `cd` into another worktree), the feature-doc/summary smoke row, or `∅ n/a` when the gate did not apply. **You COLLECT and SHOW it; you never decide smoke yourself** — "smoke when necessary" is satisfied in-tab.
 - **RDD outcome**: per-task assess outcomes from the feature-doc (`granted` / `declined` / `passive` / `under budget` / `already reviewed` / `unavailable`) and the commit trailers (`Mala-Pata-Lane`).
+- **Standard-gate verdict**: each marker's `gate` field (`_shared/mala-pata-phase-status.md`) — `grounded` / `missing-created` / `missing-iceboxed` / `n/a`. **Informational, never a merge blocker** (the gate resolved in-tab at the lane start); surface it so a `missing-iceboxed` standard gap is visible at merge.
 - **CI / mergeability**: `gh pr checks`, `gh pr view --json mergeable` (red CI or conflicts → not offered for merge).
 
 Relay the merge decision per the **cached delivery strategy**:

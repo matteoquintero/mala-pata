@@ -5,7 +5,7 @@ description: Starts and runs the SDD CYCLE from the kickoff that /mala-pata-loop
 license: Apache-2.0
 metadata:
   author: matteoquintero
-  version: "1.31.0"
+  version: "1.32.0"
 ---
 
 # /mala-pata-loop-start — Runs the SDD CYCLE from a kickoff file
@@ -113,6 +113,27 @@ Token→label mapping from `sdd_preflight`: Pace `interactive`→`Interactive`, 
 **Automatic ceiling (enforced rule)**: right after the pace answer, check the profile. FULL / STANDARD may NOT end up Automatic — if the human answered Automatic, clamp the cycle to Interactive and say so in one line (a large objective in auto dams up confirmations at the preview). LITE / MINIMAL may stay Automatic. The preview phase is never automatic in any profile.
 
 With the pace answer (after the ceiling check) and the PR strategy recorded, continue straight to Step 3 (dispatch of the Explore phase).
+
+## Step 2.95 — Entry gate + start table (standard-gate — BEFORE the cycle)
+
+Before dispatching the first phase, run the **blocking entry gate** per `_shared/mala-pata-standard-gate.md` and print the START status table — the DoR twin of the Step 5 close table. The gate uses the surface the kickoff reveals; if Explore later widens the surface, re-check it there. It NEVER re-runs exit/DoD checks.
+
+1. **Standard gate.** Does this change touch a visual/interaction-layout surface a captured standard governs (resolve under `mala-pata/standards/`, `approved` only)? Emit ONE verdict:
+   - `grounded` — an `approved` standard covers it → conform the design/work to it, proceed.
+   - `missing` — a convention surface with NO `approved` standard → **STOP** and offer the human exactly {create now via `/mala-pata-standards` | freeze a cube via `/mala-pata-icebox` at slug `standards-gaps`, domain = the kickoff `domain`}. Never auto-create, never silently skip. After the choice, proceed with the gap tracked (unless the human defers the work itself).
+   - `n/a` — no governed surface → record `n/a — no standard applies`, proceed.
+2. **Open doubts (DoD-5).** If the kickoff left any OPEN DECISION unresolved, or the triage draft flagged a field `open:`, surface at least ONE in-lane question for it now and WAIT, before the cycle (additional to the explore/propose discovery — caught at the start).
+3. **Print the START table** (labels verbatim English; values follow the conversation language):
+
+   | DoR item | State | Detail |
+   |---|---|---|
+   | What | ✓ | <objective, one line> |
+   | DoD | ✓ | Given <state>, When <action>, Then <result> |
+   | Decisions | ✓ | <resolved approach> |
+   | Standard gate | <grounded / missing→created / missing→iceboxed / n/a> | standard-gate: <verdict> · <ref / cube / —> |
+   | Open doubts | none / asked | <the in-lane question asked, or none> |
+
+   **Frozen start labels** — columns `DoR item` · `State` · `Detail`; rows exactly `What` · `DoD` · `Decisions` · `Standard gate` · `Open doubts`. An orchestrated run also writes the gate verdict to the phase-status marker (`_shared/mala-pata-phase-status.md`, `gate` field).
 
 ## Step 3 — SDD CYCLE, one phase at a time (each phase: summary + PAUSE + OK)
 Run the phases IN ORDER, **one by one** (never two together, never spec and design in parallel), reusing the project's `sdd-*` skills and persisting each artifact in engram (`sdd/<change-name>/<artifact>`). Do not advance a phase without the user's OK.
